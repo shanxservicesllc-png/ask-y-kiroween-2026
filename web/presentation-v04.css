@@ -1,0 +1,41 @@
+﻿/* ASKY v0.4 | human-first evidence cards */
+.message-row.assistant{align-items:flex-start;width:100%}
+.message-row.assistant>div:last-child{flex:1;min-width:0}
+.message-row.assistant .bubble{box-sizing:border-box;width:100%;max-width:100%;white-space:normal;border:1px solid rgba(141,240,172,.23);background:linear-gradient(148deg,#142923 0%,#0e201d 65%,#0b1c19 100%);padding:22px;border-radius:5px 18px 18px 18px;font-size:14px;line-height:1.52;box-shadow:0 12px 32px rgba(0,0,0,.13)}
+.asky-answer-badge{display:inline-block;padding:5px 9px;border:1px solid rgba(136,216,163,.28);border-radius:999px;background:rgba(55,117,77,.18);font-size:10px;letter-spacing:.08em;font-weight:800;color:#9de8b4}
+.asky-answer-title{font-size:clamp(19px,3vw,24px);line-height:1.23;letter-spacing:-.038em;color:#f0fff5;margin:14px 0 10px;font-weight:780}
+.asky-answer-summary{font-size:14px;line-height:1.6;color:#ceded5;margin:0 0 15px}
+.asky-answer-points{display:grid;gap:9px;margin:12px 0 15px}
+.asky-answer-point{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid rgba(138,196,151,.12);border-radius:12px;background:rgba(20,53,39,.56)}
+.asky-point-icon{display:flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 21px;border:1px solid rgba(141,240,172,.24);border-radius:50%;background:#214734;color:#9dffb8;font-size:12px;font-weight:800}
+.asky-point-text{font-size:13px;line-height:1.52;color:#e5f1e9;min-width:0;overflow-wrap:anywhere}
+.asky-point-text>span{display:block}
+.asky-point-source{display:block;margin-top:6px;font-size:10px;color:#a7caaf;letter-spacing:.01em}
+.asky-answer-note{margin:12px 0 0;padding:11px 12px;font-size:12px;line-height:1.6;color:#a9cabb;border-left:2px solid #dcb96a;background:rgba(176,147,68,.07);border-radius:0 10px 10px 0}
+.asky-sources{margin-top:14px;padding:0 12px;border:1px solid rgba(150,201,168,.24);border-radius:12px;background:rgba(4,19,14,.38)}
+.asky-sources>summary{cursor:pointer;color:#c8ebcd;font-size:12px;font-weight:730;padding:13px 1px;list-style:revert}
+.asky-sources[open]>summary{border-bottom:1px solid rgba(150,201,168,.2)}
+.asky-source{padding:12px 0;border-bottom:1px solid rgba(150,201,168,.14)}
+.asky-source:last-child{border:0}
+.asky-source strong{display:block;color:#e6f7e9;font-size:12px;text-transform:capitalize}
+.asky-source-line{display:block;color:#a7c2b0;font-size:11px;margin-top:3px}
+.asky-technical{margin-top:9px;color:#a5bdac;font-size:11px}
+.asky-technical summary{cursor:pointer;color:#b6d5bf}
+.asky-technical-value{overflow-wrap:anywhere;word-break:break-word;padding:5px 0;color:#91ac9d;font-family:ui-monospace,monospace;font-size:10px}
+.message-row.assistant .message-actions{padding:0 5px;margin-top:7px}
+.message-row.assistant .message-actions button{font-size:12px;padding:7px 8px;border-radius:8px;color:#a6d7b5}
+.message-row.assistant .message-actions button:hover{background:rgba(94,172,118,.16)}
+@media(max-width:680px){
+ .message-row.assistant{gap:8px;margin:11px 0}
+ .message-row.assistant .avatar{width:28px;height:28px;border-radius:9px;font-size:14px}
+ .message-row.assistant .bubble{padding:16px 14px;border-radius:5px 15px 15px 15px}
+ .asky-answer-summary{font-size:13px;line-height:1.6}
+ .asky-answer-title{font-size:20px;line-height:1.23}
+ .asky-answer-point{padding:10px;gap:9px}
+ .asky-point-text{font-size:13px;line-height:1.52}
+ .asky-answer-note{font-size:11px}
+ .asky-sources>summary{font-size:12px}
+ .chat-content{padding-left:11px;padding-right:11px}
+}
+@media(prefers-reduced-motion:reduce){.asky-answer-point{transition:none!important}}
+

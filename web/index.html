@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071011">
+<meta name="description" content="Ask Y, a ShanX Experience: pick up where you left off in your chat history, with sources for every answer.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/asky-base.css">
+<link rel="stylesheet" href="/presentation-v04.css">
+<link rel="stylesheet" href="/attachments-v06.css">
+<link rel="stylesheet" href="/x13-composer-continuity-v07.css">
+<link rel="stylesheet" href="/shanx/shanx.css">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/shanx/shanx-themes.css">
+<title>Ask Y | Pick up where you left off · A ShanX Experience</title>
+<!-- Theme is applied before first paint (presentation only). -->
+<script src="/shanx/themes.js"></script>
+<script src="/asky-themes.js"></script>
+<script src="/shanx/state.js" defer></script>
+<script src="/shanx/recognition.js" defer></script>
+<script src="/shanx/playback.js" defer></script>
+<script src="/shanx/voices.js" defer></script>
+<script src="/shanx/player.js" defer></script>
+<script src="/shanx/orb.js" defer></script>
+<script src="/shanx/cues.js" defer></script>
+<script src="/voice.js" defer></script>
+<script src="/attachments.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#question">Skip to the message box</a>
+<div class="app" id="app" data-left="open" data-right="open" data-view="ask">
+  <aside class="rail" id="rail" aria-label="Main navigation">
+    <div class="rail-head">
+      <div class="brand">
+        <span class="orb-slot" id="orb-slot-wide">
+          <button type="button" class="sx-orb" id="voice-orb" data-state="idle" aria-label="Ask Y voice: Talk to Ask Y" aria-pressed="false" aria-describedby="orb-label">
+            <span class="sx-orb-ring" aria-hidden="true"></span><span class="sx-orb-bolt" aria-hidden="true"></span><span class="sx-orb-core" aria-hidden="true">Y</span><i class="sx-orb-dot" aria-hidden="true"></i>
+          </button>
+        </span>
+        <div class="brand-copy"><strong>ASK<em>Y</em></strong><small>A ShanX Experience</small></div>
+      </div>
+      <button type="button" class="icon-button rail-toggle" id="rail-toggle" aria-controls="rail" aria-expanded="true" aria-label="Collapse navigation" title="Collapse navigation">«</button>
+    </div>
+    <nav class="mode-picker" id="nav" aria-label="Sections">
+      <button type="button" class="mode active" data-view="ask" aria-current="page"><span class="mode-symbol" aria-hidden="true">◈</span><span class="mode-text"><strong>Ask Y</strong><small>Conversation</small></span></button>
+      <button type="button" class="mode" data-view="work"><span class="mode-symbol" aria-hidden="true">◷</span><span class="mode-text"><strong>Unfinished work</strong><small id="count-work">Requests still open</small></span></button>
+      <button type="button" class="mode" data-view="conflicts"><span class="mode-symbol" aria-hidden="true">⇄</span><span class="mode-text"><strong>Conflicts</strong><small id="count-conflicts">Where chats disagree</small></span></button>
+      <button type="button" class="mode" data-view="memory"><span class="mode-symbol" aria-hidden="true">✦</span><span class="mode-text"><strong>Memory</strong><small id="count-memory">What you told Ask Y</small></span></button>
+      <button type="button" class="mode" data-view="history"><span class="mode-symbol" aria-hidden="true">⌕</span><span class="mode-text"><strong data-theme-label="history">History</strong><small id="count-history">Search and import</small></span></button>
+      <button type="button" class="mode" data-view="decisions"><span class="mode-symbol" aria-hidden="true">✓</span><span class="mode-text"><strong>Decisions</strong><small id="count-decisions">What you've decided</small></span></button>
+    </nav>
+    <div class="rail-space"></div>
+    <div class="status-panel">
+      <div class="status-title">ASK Y STATUS</div>
+      <div class="status-line"><span class="status-dot checking" id="status-dot"></span><span id="status-text">Checking…</span></div>
+      <p id="status-detail">Connecting to Ask Y on this computer.</p>
+      <ul class="conn-list" id="conn-list" aria-label="What Ask Y is connected to"></ul>
+    </div>
+    <button class="plain-button rail-settings" id="settings-button" type="button"><span aria-hidden="true">⚙</span><span class="rail-settings-text">Settings</span></button>
+    <div class="rail-footer">By ShanX Services LLC · Built with Kiro</div>
+  </aside>
+
+  <main class="workspace" id="workspace">
+    <header class="topbar">
+      <button type="button" class="icon-button menu-button" id="open-rail" aria-controls="rail" aria-expanded="false" aria-label="Open navigation" title="Open navigation">☰</button>
+      <div class="mobile-brand"><span class="orb-slot" id="orb-slot-narrow"></span><b>ASK<span>Y</span></b></div>
+      <div class="top-left"><div class="eyebrow" id="view-eyebrow">PICK UP WHERE YOU LEFT OFF</div><h1 id="view-title">Ask Y<span class="accent">.</span></h1></div>
+      <div class="player-slot" id="player-slot"></div>
+      <div class="top-actions">
+        <span class="brain-status" id="header-status" role="status" title="Ask Y is running; answers come from your history"><span class="status-dot checking"></span> Connecting</span>
+        <button type="button" class="icon-button" id="new-chat" title="Start a new conversation" aria-label="Start a new conversation">↺</button>
+        <button type="button" class="icon-button info-button" id="toggle-info" aria-controls="info" aria-expanded="true" aria-label="Hide details panel" title="Details panel">ⓘ<span class="badge-dot" id="info-badge" hidden></span></button>
+      </div>
+    </header>
+
+    <section class="chat-scroll" id="chat-scroll" aria-label="Conversation" tabindex="-1">
+      <div class="chat-content" id="conversation" role="log" aria-live="polite" aria-relevant="additions">
+        <section class="welcome" id="welcome">
+          <div class="hero-orb" aria-hidden="true"><div class="hero-core"><span>Y</span></div><div class="ring ring-one"></div><div class="ring ring-two"></div></div>
+          <div class="hello-flag">ASK Y · A SHANX EXPERIENCE</div>
+          <h2>Pick up where<br><span>you left off.</span></h2>
+          <p>Ask Y reads your chat history and shows what's <strong>unfinished</strong>, what was <strong>corrected</strong> and where your chats <strong>disagree</strong>. Every answer points to the message it came from.</p>
+          <div class="asky-feature-grid" aria-label="What Ask Y does"><article><span class="mark" aria-hidden="true">◷</span><strong>Find unfinished work</strong><small>Requests that never got done, or were disputed later</small></article><article><span class="mark" aria-hidden="true">⇄</span><strong>Catch contradictions</strong><small>Settings your chats give different values for</small></article><article><span class="mark" aria-hidden="true">✓</span><strong>You stay in charge</strong><small>Ask Y suggests. You decide. Nothing runs by itself.</small></article></div>
+          <div class="prompts" id="suggestions" aria-label="Try asking">
+            <button type="button" data-ask="What's unfinished?" title="Puts this question in the message box"><span aria-hidden="true">◷</span> What's unfinished?</button>
+            <button type="button" data-ask="Any conflicting information?" title="Puts this question in the message box"><span aria-hidden="true">⇄</span> Any conflicting information?</button>
+            <button type="button" data-ask="What should I do next?" title="Puts this question in the message box"><span aria-hidden="true">➜</span> What should I do next?</button>
+            <button type="button" data-ask="What can you do?" title="Puts this question in the message box"><span aria-hidden="true">✦</span> What can you do?</button>
+          </div>
+          <div class="start-row" id="start-row" hidden>
+            <button type="button" class="primary-btn" id="load-demo">Load sample history</button>
+            <button type="button" class="secondary-btn" data-action="import">Import a chat export</button>
+          </div>
+          <p class="start-note" id="start-note" hidden>The sample history is made up. Your own exports stay on this computer.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-panel" aria-labelledby="view-title" hidden>
+      <div class="view-inner">
+        <p class="view-intro" id="view-intro"></p>
+        <div class="view-tools" id="view-tools">
+          <label class="sr-only" for="view-filter">Filter this list</label>
+          <input id="view-filter" type="search" placeholder="Filter this list" autocomplete="off">
+        </div>
+        <div id="view-extra"></div>
+        <div id="view-list" class="view-list"></div>
+      </div>
+    </section>
+
+    <div class="composer-wrap">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <form class="composer" id="question-form">
+        <label for="question" class="sr-only">Message to Ask Y</label>
+        <textarea rows="2" id="question" placeholder="Ask about your history, or say “remember that…”" autocomplete="off" enterkeyhint="send"></textarea>
+        <button type="button" class="draft-clear" id="draft-clear" aria-label="Clear the message box" title="Clear the message box" hidden>✕</button>
+        <div id="voice-review" class="voice-review" role="status" aria-live="polite" hidden></div>
+        <div id="char-count" class="char-count" aria-live="polite" hidden></div>
+        <div id="asky-attachment-tray" class="asky-attachment-tray" aria-live="polite" hidden></div>
+        <div class="composer-actions x13-composer-actions">
+          <div class="attachment-chooser">
+            <button type="button" class="asky-add-file attach-btn" id="asky-add-file" title="Attach photos, video, audio, documents or a chat export" aria-label="Attach files">＋</button>
+            <input id="asky-file-input" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.txt,.md,.csv,.json,.log,.zip" hidden aria-label="Choose files to attach">
+          </div>
+          <button type="button" class="sx-voice-status" id="orb-label" aria-live="polite" hidden>Talk to Ask Y</button>
+          <div class="composer-right">
+            <button type="button" class="voice-btn" id="mic" title="Dictate your message" aria-label="Dictate your message" aria-pressed="false">🎙</button>
+            <button type="submit" class="send-btn" id="send" disabled><span>Ask Y</span><span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </form>
+      <div class="privacy-strip"><span aria-hidden="true">✧</span> Runs on this computer <span class="privacy-divider">•</span> <span id="footer-context">Answers come from your history</span> <span class="privacy-divider">•</span> No AI model connected yet</div>
+      <div class="brand-strip" id="brand-strip">Ask Y · A ShanX Experience · By ShanX Services LLC · Built with Kiro</div>
+    </div>
+  </main>
+
+  <aside class="info" id="info" aria-label="Details panel">
+    <div class="info-head">
+      <h2>Details</h2>
+      <button type="button" class="icon-button" id="info-close" aria-label="Close details panel" title="Close">×</button>
+    </div>
+    <details class="info-section" id="sec-next" open>
+      <summary><span>Next actions</span><span class="count" id="next-count">0</span></summary>
+      <p class="info-hint">Decisions for you to make. Confirming records your choice; nothing is carried out.</p>
+      <div id="next-list" class="mini-list"></div>
+    </details>
+    <details class="info-section" id="sec-checkpoint" open>
+      <summary><span>Checkpoint</span><span class="count warn" id="ckpt-count" hidden></span></summary>
+      <p class="info-hint" id="ckpt-status">Checking…</p>
+      <div class="btn-row">
+        <button type="button" class="secondary-btn" id="save-checkpoint">Save checkpoint</button>
+        <button type="button" class="secondary-btn" data-action="verify">Verify a saved file</button>
+        <button type="button" class="secondary-btn" data-action="resume">Resume from file</button>
+      </div>
+      <div id="ckpt-plan" class="ckpt-plan" role="status" aria-live="polite" hidden></div>
+      <div class="btn-row"><button type="button" class="plain-button link-btn" id="copy-handover">Copy handover summary</button></div>
+    </details>
+    <details class="info-section" id="sec-status">
+      <summary><span>What's connected</span></summary>
+      <ul id="cap-list" class="cap-list"></ul>
+    </details>
+    <details class="info-section" id="sec-advanced">
+      <summary><span>Advanced</span></summary>
+      <p class="info-hint">Technical details for checking how Ask Y reached its answers.</p>
+      <p class="info-hint mono" id="adv-revision">State revision unknown</p>
+      <div class="btn-row"><button type="button" class="plain-button link-btn" id="check-lineage">Check inherited engine hashes</button>
+        <button type="button" class="plain-button link-btn" id="show-journal">Show change log</button></div>
+      <div id="advanced-out" class="advanced-out"></div>
+      <details class="sub"><summary>Source provenance</summary><div id="prov-list"></div></details>
+      <details class="sub"><summary>Recent requests</summary><ol id="req-log" class="req-log"></ol></details>
+      <details class="sub" id="raw-state"><summary>Raw recovery data</summary><pre id="raw-json" class="raw-json"></pre></details>
+    </details>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+</div>
+
+<input id="import-input" type="file" accept=".json,.zip" hidden aria-label="Choose a chat export to import">
+<input id="resume-input" type="file" accept=".json" hidden aria-label="Choose a checkpoint file">
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <div class="dialog-inner">
+    <div class="dialog-top"><h2 id="settings-title">Settings</h2><button id="close-settings" type="button" class="icon-button" aria-label="Close settings">×</button></div>
+    <section class="setting-row"><div><strong id="detail-label">How much detail</strong><p>How many items Ask Y lists in an answer.</p></div>
+      <div class="segmented" role="radiogroup" aria-labelledby="detail-label">
+        <button type="button" role="radio" data-detail="brief">Brief</button><button type="button" role="radio" data-detail="standard">Standard</button><button type="button" role="radio" data-detail="detailed">Detailed</button>
+      </div></section>
+    <section class="setting-row"><div><strong id="theme-label">Theme</strong><p>Changes only the look. Your messages, drafts and audio are not affected.</p></div>
+      <div class="segmented" role="radiogroup" aria-labelledby="theme-label" id="theme-choice">
+        <button type="button" role="radio" data-theme-choice="classic">ShanX Classic</button><button type="button" role="radio" data-theme-choice="kiroween">Kiroween</button>
+      </div></section>
+    <section class="setting-row theme-sound-row"><div><strong>Theme sounds</strong><p id="sound-hint">Soft electric clicks when the microphone turns on or off, and on a successful restore. Kiroween theme only; off unless you turn them on.</p></div>
+      <button type="button" class="switch" id="sound-toggle" role="switch" aria-checked="false" aria-label="Theme sounds"><span></span></button></section>
+    <section class="setting-row"><div><strong>Read typed answers aloud</strong><p>Answers to spoken questions are always read aloud. This also reads answers to typed questions.</p></div>
+      <button type="button" class="switch" id="speak-toggle" role="switch" aria-checked="false" aria-label="Read typed answers aloud"><span></span></button></section>
+    <section class="setting-row voice-settings"><div class="voice-settings-main"><strong>Spoken voice</strong>
+        <p id="voice-support">Checking what this browser supports…</p>
+        <label class="field"><span>Voice</span><select id="voice-select" aria-describedby="voice-note"></select></label>
+        <p class="field-note" id="voice-note"></p>
+        <label class="field"><span>Speed <output id="rate-out">1.0×</output></span><input type="range" id="voice-rate" min="0.5" max="2" step="0.05" value="1"></label>
+        <label class="field"><span>Pitch <output id="pitch-out">1.0</output></span><input type="range" id="voice-pitch" min="0.5" max="1.5" step="0.05" value="1"></label>
+        <p>Dictation keeps listening until you stop it. Your words go into the message box; nothing is sent until you press Send.</p></div>
+      <button type="button" class="secondary-btn" id="listen-preview">▶ Try voice</button></section>
+    <section class="setting-row"><div><strong>Conversation</strong><p>Your conversation is saved on this computer and included in checkpoints.</p></div><button type="button" class="danger-btn" id="clear-history">Clear conversation</button></section>
+    <section class="setting-row"><div><strong>Files</strong><p>Attached files stay in this browser tab and are gone when you close it. Ask Y previews them but can't read photos, video, audio or PDFs yet.</p></div></section>
+    <div class="dialog-note">Ask Y · A ShanX Experience · By ShanX Services LLC · Built with Kiro. Ask Y builds on Owner X's established Ask Y interface and KW engines, with a new integration built using Kiro. Avoid entering passwords or personal information.</div>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,130 @@
+"""Bounded public sample-only hosting adapter. Original ASKY engine unchanged."""
+import argparse, hashlib, json, re, secrets, threading, time
+from http.cookies import SimpleCookie
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+from asky.core import Workspace
+from asky.server import make_handler, STATIC
+from asky.synthetic import write_fixture
+
+ROOT=Path(__file__).resolve().parent
+local=threading.local()
+lock=threading.RLock()
+sessions={}
+issued=set()
+MAX_SESSIONS=64
+MAX_REQUESTS=500
+MAX_BYTES=8*1024*1024
+MAX_BODY=1024*1024
+
+class Proxy:
+    def __getattr__(self,name):return getattr(local.session["ws"],name)
+Base=make_handler(Proxy(),"2026-11-25")
+
+class Handler(Base):
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(12)
+    def _send(self,code,payload,ctype="application/json; charset=utf-8",extra=None):
+        extra=dict(extra or {})
+        if getattr(self,"new_cookie",None):
+            secure="" if self.headers.get("Host","").startswith("127.0.0.1:") else "; Secure"
+            extra["Set-Cookie"]="asky_judge="+self.new_cookie+"; Path=/; HttpOnly; SameSite=Strict"+secure
+        if isinstance(payload,dict) and code>=500:
+            payload={"error":"The demo is temporarily unavailable. Please retry.","retryable":True}
+        if isinstance(payload,bytes) and urlparse(self.path).path=="/" and code==200:
+            # Browser title and accessible notice, without replacing the application.
+            payload=payload.replace(b"<title>",b"<title>Public sample demo | ",1)
+            notice=b'<div role="note" style="padding:5px 12px;text-align:center;font-size:12px;background:#102c20;color:#f0d390">Public judge demo: use synthetic sample history only. Do not enter personal information. Save a checkpoint before leaving.</div>'
+            # CSP disallows inline styles: text remains visible even without styling.
+            payload=re.sub(br"(<body[^>]*>)",lambda m:m.group(1)+notice,payload,count=1)
+        return super()._send(code,payload,ctype,extra)
+    def _guard(self):
+        host=self.headers.get("Host","")
+        allowed=host==f"127.0.0.1:{self.server.server_port}" or re.fullmatch(r"[a-z0-9-]+\.trycloudflare\.com",host)
+        if not allowed:
+            self._error(403,"Host not allowed");return False
+        path=urlparse(self.path).path
+        if self.command=="GET" and path in STATIC and path!="/":
+            return True
+        if self.command=="POST":
+            expected=("http://" if host.startswith("127.0.0.1:") else "https://")+host
+            if self.headers.get("Origin")!=expected:
+                self._error(403,"Origin not allowed");return False
+            if self.headers.get("Transfer-Encoding"):
+                self._error(400,"Unsupported transfer encoding");return False
+            try:n=int(self.headers.get("Content-Length","0"))
+            except ValueError:n=-1
+            if not 0<=n<=MAX_BODY:
+                self._error(413,"Public demo request exceeds 1 MB");return False
+            if path=="/api/import":
+                self._error(403,"Public demo supports bundled synthetic history only. Use Load sample history, or run the local version to import your own export.");return False
+        else:n=0
+        cookie=SimpleCookie()
+        try:cookie.load(self.headers.get("Cookie",""))
+        except Exception:pass
+        token=cookie["asky_judge"].value if "asky_judge" in cookie else None
+        with lock:
+            session=sessions.get(token)
+            if session is None:
+                if self.command!="GET":
+                    self._error(403,"Open the demo first");return False
+                if len(sessions)>=MAX_SESSIONS:
+                    self._error(503,"Public demo capacity reached");return False
+                token=secrets.token_urlsafe(32)
+                session={"ws":Workspace(self.server.data/token),"requests":0,"bytes":0}
+                sessions[token]=session;self.new_cookie=token
+            if session["requests"]>=MAX_REQUESTS or session["bytes"]+n>MAX_BYTES:
+                self._error(429,"Demo workspace limit reached. Save your checkpoint.");return False
+            session["requests"]+=1;session["bytes"]+=n
+        local.session=session
+        return True
+    def _body(self):
+        body=super()._body()
+        if body is not None and urlparse(self.path).path in ("/api/resume","/api/checkpoint/verify"):
+            # Only actual checkpoints previously issued by this judge demo are accepted.
+            with lock:ok=hashlib.sha256(body).hexdigest() in issued
+            if not ok:
+                self._error(400,"This hosted preview accepts only checkpoint files created here. Local ASKY supports general checkpoint imports.")
+                return None
+        return body
+    def do_GET(self):
+        # Capture exact checkpoint JSON bytes generated by inherited server before sending.
+        if urlparse(self.path).path=="/api/checkpoint":
+            original=self._send
+            def send(code,payload,ctype="application/json; charset=utf-8",extra=None):
+                if code==200:
+                    from asky import adapters as A
+                    body=payload if isinstance(payload,bytes) else json.dumps(A.redact_obj(payload),ensure_ascii=False).encode()
+                    with lock:
+                        if len(issued)<4096:issued.add(hashlib.sha256(body).hexdigest())
+                    return original(code,body,ctype,extra)
+                return original(code,payload,ctype,extra)
+            self._send=send
+        return super().do_GET()
+class Server(ThreadingHTTPServer):
+    daemon_threads=True
+    def __init__(self,*a,**kw):
+        self.slots=threading.BoundedSemaphore(16);super().__init__(*a,**kw)
+    def process_request(self,request,address):
+        if not self.slots.acquire(False):
+            self.shutdown_request(request);return
+        try:super().process_request(request,address)
+        except BaseException:
+            self.slots.release();raise
+    def process_request_thread(self,*a):
+        try:super().process_request_thread(*a)
+        finally:self.slots.release()
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("--port",type=int,default=50325)
+    p.add_argument("--data",required=True)
+    args=p.parse_args()
+    data=Path(args.data).resolve()
+    assert not data.exists(),"Use a new disposable judge data directory"
+    data.mkdir(parents=True)
+    server=Server(("127.0.0.1",args.port),Handler);server.data=data
+    print(f"Judge sample demo http://127.0.0.1:{args.port} data={data}",flush=True)
+    server.serve_forever()

@@ -1,0 +1,9 @@
+data/
+.test_tmp/
+__pycache__/
+*.pyc
+# Not part of this release candidate (added by other review work; contains a browser profile)
+ASKY Release Review */
+Task Association Acceptance */
+Prepare *.py
+BUILD BRIEF.md

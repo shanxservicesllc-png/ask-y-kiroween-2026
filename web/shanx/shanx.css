@@ -1,0 +1,75 @@
+/* ShanX shared component styles: Y orb, compact player, voice status chip.
+   Tokens (override per app or theme): --sx-green, --sx-gold, --sx-blue, --sx-amber, --sx-red,
+   --sx-bg, --sx-panel, --sx-ink, --sx-muted, --sx-orb-size.
+   Motion: slow (≥ 0.6 s cycles, never more than 3 flashes per second); all animation is removed
+   under prefers-reduced-motion, where each state keeps a distinct colour and border instead. */
+:root{--sx-green:#8df0ac;--sx-gold:#e5c16d;--sx-blue:#4fc3ff;--sx-amber:#f0a83c;--sx-red:#ff7b6b;--sx-bg:#071011;--sx-panel:#111d1c;--sx-ink:#eaf4f0;--sx-muted:#a3b8af;--sx-orb-size:44px}
+
+/* ---------------- Y orb ---------------- */
+.sx-orb{position:relative;flex:0 0 var(--sx-orb-size);width:var(--sx-orb-size);height:var(--sx-orb-size);padding:0;border-radius:14px;display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--sx-gold) 55%,transparent);background:linear-gradient(130deg,#184e3c,#0b241e);box-shadow:0 0 18px rgba(92,234,142,.14);cursor:pointer;overflow:visible;contain:layout}
+.sx-orb .sx-orb-core{position:relative;z-index:2;color:#c8ffdb;font-size:calc(var(--sx-orb-size)*.55);font-weight:850;letter-spacing:-.12em;padding-right:3px;line-height:1}
+.sx-orb .sx-orb-dot{position:absolute;right:-3px;top:-2px;width:8px;height:8px;border-radius:50%;background:var(--sx-gold);box-shadow:0 0 10px var(--sx-gold);z-index:3}
+.sx-orb .sx-orb-ring{position:absolute;inset:-4px;border-radius:17px;border:2px solid transparent;pointer-events:none}
+.sx-orb .sx-orb-bolt{position:absolute;inset:0;border-radius:14px;pointer-events:none;opacity:0;z-index:1;
+  background:linear-gradient(115deg,transparent 42%,rgba(160,230,255,.9) 44%,transparent 46%,transparent 58%,rgba(160,230,255,.7) 60%,transparent 62%)}
+.sx-orb:hover{filter:brightness(1.12)}
+.sx-orb:focus-visible{outline:3px solid #f4d486;outline-offset:3px}
+.sx-orb[data-state="starting"] .sx-orb-ring{border-color:color-mix(in srgb,var(--sx-blue) 45%,transparent);border-style:dashed}
+.sx-orb[data-state="listening"]{border-color:var(--sx-blue);background:radial-gradient(circle at 40% 35%,#2a6f9a,#0b2436 72%);box-shadow:0 0 16px color-mix(in srgb,var(--sx-blue) 70%,transparent)}
+.sx-orb[data-state="listening"] .sx-orb-core{color:#e6f8ff}
+.sx-orb[data-state="listening"] .sx-orb-ring{border-color:color-mix(in srgb,var(--sx-blue) 80%,transparent);animation:sx-glow 1.6s ease-in-out infinite}
+.sx-orb[data-state="listening"] .sx-orb-bolt{animation:sx-bolt 2.4s ease-in-out infinite}
+.sx-orb[data-state="processing_speech"]{border-color:var(--sx-blue);background:radial-gradient(circle at 40% 35%,#215a7d,#0b2030 72%)}
+.sx-orb[data-state="processing_speech"] .sx-orb-ring{border-color:color-mix(in srgb,var(--sx-blue) 55%,transparent);animation:sx-glow 2.6s ease-in-out infinite}
+.sx-orb[data-state="recovering"] .sx-orb-ring{border-color:var(--sx-blue) transparent var(--sx-amber) transparent;animation:sx-spin 2s linear infinite}
+.sx-orb[data-state="review"]{border-color:var(--sx-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--sx-gold) 25%,transparent)}
+.sx-orb[data-state="responding"] .sx-orb-ring{border-color:var(--sx-gold) transparent var(--sx-green) transparent;animation:sx-spin 1.2s linear infinite}
+.sx-orb[data-state="speaking"]{border-color:var(--sx-gold)}
+.sx-orb[data-state="speaking"] .sx-orb-ring{border-color:color-mix(in srgb,var(--sx-gold) 75%,transparent);animation:sx-glow 1.8s ease-in-out infinite}
+.sx-orb[data-state="paused"]{border-color:var(--sx-gold);filter:saturate(.55)}
+.sx-orb[data-state="paused"] .sx-orb-ring{border-color:color-mix(in srgb,var(--sx-gold) 50%,transparent);border-style:dotted}
+.sx-orb[data-state="interrupted"]{border-color:var(--sx-amber);background:radial-gradient(circle at 40% 35%,#6a4a17,#21170a 72%)}
+.sx-orb[data-state="interrupted"] .sx-orb-ring{border-color:var(--sx-amber)}
+.sx-orb[data-state="error"]{border-color:var(--sx-red);background:radial-gradient(circle at 40% 35%,#7a3d33,#2a1310 72%)}
+.sx-orb[data-state="error"] .sx-orb-ring{border-color:var(--sx-red);border-style:dashed}
+@keyframes sx-glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes sx-spin{to{transform:rotate(360deg)}}
+@keyframes sx-bolt{0%,70%,100%{opacity:0}78%{opacity:.75}86%{opacity:.2}92%{opacity:.6}}
+
+/* ---------------- voice status chip ---------------- */
+.sx-voice-status{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;height:28px;padding:0 10px;border-radius:999px;font-size:12px;line-height:28px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(178,225,194,.18);background:#13241f;color:var(--sx-ink)}
+.sx-voice-status::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--sx-muted)}
+.sx-voice-status[data-state="starting"]::before{background:transparent;border:2px solid var(--sx-blue)}
+.sx-voice-status[data-state="listening"]::before,.sx-voice-status[data-state="processing_speech"]::before{background:var(--sx-blue);box-shadow:0 0 8px var(--sx-blue)}
+.sx-voice-status[data-state="recovering"]::before{background:var(--sx-amber)}
+.sx-voice-status[data-state="interrupted"]::before{background:var(--sx-amber)}
+.sx-voice-status[data-state="review"]::before{background:var(--sx-gold)}
+.sx-voice-status[data-state="speaking"]::before,.sx-voice-status[data-state="paused"]::before{background:var(--sx-gold)}
+.sx-voice-status[data-state="error"]::before{background:var(--sx-red)}
+.sx-voice-status[hidden]{display:none!important}
+/* As a button the indicator responds to taps with the orb's action (pause/resume, stop, continue). */
+button.sx-voice-status{font:inherit;font-size:12px;cursor:pointer;text-align:left}
+button.sx-voice-status:hover{border-color:color-mix(in srgb,var(--sx-gold) 60%,transparent)}
+button.sx-voice-status:focus-visible{outline:3px solid #f4d486;outline-offset:2px}
+
+/* ---------------- compact player ---------------- */
+.sx-player{display:flex;align-items:center;gap:6px;min-width:0;height:44px;padding:0 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--sx-gold) 45%,transparent);
+  background:var(--sx-panel);color:var(--sx-ink);font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.sx-player[hidden]{display:none!important}
+.sx-pl-btn{flex:0 0 32px;width:32px;height:32px;border-radius:9px;border:1px solid rgba(178,225,194,.18);background:#1a2d27;color:var(--sx-ink);font-size:15px;display:grid;place-items:center;padding:0}
+.sx-pl-play{flex-basis:36px;width:36px;height:36px;background:var(--sx-green);color:#0c2016;font-weight:800;border:0}
+.sx-pl-close{color:#f2b59e}
+.sx-pl-btn:focus-visible,.sx-pl-range:focus-visible,.sx-pl-speed:focus-visible{outline:3px solid #f4d486;outline-offset:2px}
+.sx-pl-range{flex:1 1 80px;min-width:50px;height:28px;margin:0;cursor:pointer;touch-action:none;accent-color:var(--sx-gold)}
+.sx-pl-range:disabled{cursor:default;opacity:.5}
+.sx-pl-time{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--sx-muted);white-space:nowrap}
+.sx-pl-speed{flex:0 0 auto;height:30px;border-radius:8px;border:1px solid rgba(178,225,194,.18);background:#13211e;color:var(--sx-ink);font:inherit}
+@media (max-width:480px){.sx-pl-back,.sx-pl-fwd{display:none}.sx-pl-speed{max-width:58px}.sx-player{gap:4px;padding:0 6px}}
+
+@media (prefers-reduced-motion:reduce){
+  .sx-orb *,.sx-orb{animation:none!important;transition:none!important}
+  .sx-orb[data-state="listening"] .sx-orb-ring,.sx-orb[data-state="speaking"] .sx-orb-ring{opacity:1;border-width:3px}
+  .sx-orb[data-state="listening"] .sx-orb-bolt{opacity:.35}
+}

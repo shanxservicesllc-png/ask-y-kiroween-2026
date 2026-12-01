@@ -1,0 +1,43 @@
+/* Ask Y v0.6 | real local attachment picker and previews */
+.asky-action-group{display:flex;align-items:center;gap:10px}
+.asky-add-file{display:inline-flex;align-items:center;gap:7px;min-height:48px;min-width:88px;justify-content:center;padding:8px 13px;border-radius:12px;border:1px solid #80c79c;background:#254a35;color:#f1fff6;font-size:26px;line-height:1;font-weight:750}
+.asky-add-file span{font-size:14px;font-weight:780}
+.asky-add-file:hover{background:#326749}
+.asky-add-file:focus-visible,.asky-file-remove:focus-visible,.asky-file-open:focus-visible{outline:3px solid #f4d486;outline-offset:2px}
+.asky-attachment-tray{padding:9px 3px 6px;max-height:min(36dvh,300px);overflow-y:auto}
+.asky-attachment-label{font-size:12px;font-weight:650;color:#c6e6ce;margin:0 4px 9px}
+.asky-attachment-list,.asky-message-files{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.asky-attachment-card{display:flex;flex-direction:column;gap:6px;min-width:125px;max-width:min(100%,240px);flex:1 1 140px;border:1px solid #4b7960;background:#12271d;padding:8px;border-radius:12px;overflow:hidden}
+.asky-file-preview{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:8px;background:#081b13;overflow:hidden}
+.asky-file-preview img,.asky-file-preview video{width:100%;max-height:165px;object-fit:contain;display:block}
+.asky-file-preview.compact img,.asky-file-preview.compact video{height:76px;max-height:76px;object-fit:contain}
+/* Owner correction 9: thumbnails are never cropped, and open the full image in a viewer. */
+.asky-image-open{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;border-radius:8px}
+.asky-image-open:focus-visible{outline:3px solid #f4d486;outline-offset:2px}
+.asky-image-viewer{max-width:96vw;max-height:94dvh;padding:10px;border:1px solid #4b7960;border-radius:14px;background:#081b13;color:#eaf4f0}
+.asky-image-viewer::backdrop{background:rgba(0,0,0,.78)}
+.asky-viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
+.asky-viewer-name{font-size:13px;overflow-wrap:anywhere}
+.asky-viewer-close{flex:0 0 40px;width:40px;height:40px;border-radius:10px;border:1px solid #779783;background:#2b4631;color:#fff;font-size:16px;cursor:pointer}
+.asky-viewer-close:focus-visible{outline:3px solid #f4d486;outline-offset:2px}
+.asky-viewer-img{display:block;margin:0 auto;max-width:calc(96vw - 22px);max-height:calc(94dvh - 80px);width:auto;height:auto;object-fit:contain}
+.asky-file-preview audio{display:block;max-width:100%;min-height:44px}
+.asky-file-info{display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere;min-width:0}
+.asky-file-info strong{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.asky-file-info small{font-size:11px;line-height:1.4;color:#9aba9f}
+.asky-file-remove,.asky-file-open{display:inline-flex;align-self:flex-start;padding:8px 12px;border:1px solid #779783;border-radius:8px;background:#2b4631;color:#fff;min-height:40px;font-size:12px;text-decoration:none;font-weight:750}
+.asky-file-remove{background:#60352e;border-color:#a56b61}
+.asky-file-excerpt{width:100%;padding:8px}
+.asky-file-excerpt summary{font-size:12px;font-weight:700;cursor:pointer;color:#c9e5d1}
+.asky-file-excerpt pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:130px;overflow-y:auto;font:12px/1.5 ui-monospace,monospace;color:#dbece1;margin:6px 0 0}
+.asky-message-files{margin-top:8px;max-width:100%}
+.message-row.user .asky-message-files{justify-content:flex-end}
+.asky-message-files .asky-attachment-card{flex:0 1 240px}
+@media(max-width:680px){
+ .asky-add-file{min-height:48px;min-width:78px;padding:8px 10px;font-size:25px}
+ .asky-action-group{gap:7px}
+ .asky-attachment-card{min-width:108px;max-width:100%;flex-basis:118px}
+ .asky-attachment-list{gap:7px}
+ .asky-file-info strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.asky-add-file{transition:none}}

@@ -1,0 +1,92 @@
+/* X13 / Ask Shan-X visual continuity for the isolated Ask Y v0.7 composer.
+   Reference: public Ask Shan-X HTML/CSS in existing shanxservices-site repository.
+   Styles only. No sharing chat data or mixing evidence backends. */
+.x13-composer-actions.composer-actions{
+  display:flex;
+  flex-wrap:nowrap!important;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-width:0;
+}
+.attachment-chooser{display:flex;align-items:center;flex:0 0 auto}
+.x13-composer-actions .attach-btn{
+  display:grid;
+  place-items:center;
+  flex:0 0 46px;
+  width:46px;
+  min-width:46px;
+  min-height:46px;
+  padding:0;
+  margin:0;
+  font-size:25px;
+  line-height:1;
+  font-weight:650;
+  border:1px solid #557964;
+  border-radius:10px;
+  color:#d0f7d9;
+  background:#1a2d27;
+}
+.x13-composer-actions .attach-btn:hover{background:#254335}
+.x13-composer-actions .composer-right{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  flex:1 1 auto;
+  margin-left:auto;
+  min-width:0;
+}
+.x13-composer-actions .composer-right .voice-btn{
+  display:grid;
+  place-items:center;
+  flex:0 0 46px;
+  width:46px;
+  min-width:46px;
+  height:46px;
+  padding:0!important;
+  font-size:22px!important;
+  line-height:1;
+  border-radius:10px;
+  color:#adcabc;
+  background:#1a2d27;
+  border:1px solid rgba(178,225,194,.11);
+}
+.x13-composer-actions .composer-right .voice-btn.listening{
+  background:#743733!important;
+  color:#fff2ee!important;
+  font-size:22px!important;
+}
+.x13-composer-actions .composer-right .send-btn{
+  min-height:46px;
+  min-width:106px;
+  width:auto;
+  white-space:nowrap;
+  padding:10px 15px;
+  font-size:13px;
+  border-radius:10px;
+  gap:10px;
+  flex:0 0 auto;
+}
+.x13-composer-actions .attach-btn:focus-visible,
+.x13-composer-actions .voice-btn:focus-visible,
+.x13-composer-actions .send-btn:focus-visible{
+  outline:3px solid #f4d486;
+  outline-offset:3px;
+}
+@media(max-width:680px){
+ .x13-composer-actions.composer-actions{gap:7px;flex-wrap:nowrap!important}
+ .x13-composer-actions .composer-right{gap:7px}
+ .x13-composer-actions .composer-right .send-btn{
+  min-width:92px;
+  min-height:46px;
+  padding:9px 12px;
+  font-size:12px;
+ }
+}
+@media(max-width:360px){
+ .x13-composer-actions .composer-right .send-btn{min-width:81px;padding:8px}
+ .x13-composer-actions.composer-actions{gap:5px}
+ .x13-composer-actions .composer-right{gap:5px}
+}

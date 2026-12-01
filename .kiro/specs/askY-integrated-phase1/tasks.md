@@ -1,0 +1,28 @@
+# Tasks: Ask Y integrated, Phase 1
+
+- [x] 1. Verified checkpoint of the competition project (private rollback on B:, distributable ZIP, restore test)
+- [x] 2. Stage verified source into KW ASKY Integrated with hash check
+- [x] 3. Established Ask Y v0.8 stylesheets copied verbatim; scripts adapted with attribution
+- [x] 4. Layout: rail, conversation, details panel; collapsible; drawers on tablet/phone
+- [x] 5. Conversation layer over existing recovery functions (no AI model)
+- [x] 6. Composer, attachments, voice orb, spoken replies
+- [x] 7. Operational corrections (White, 2026-11-30): no silent truncation, request identity, revisions, verified restore, deletions across workspaces, restore privacy, migrations, resources
+- [x] 8. Reliability review: user-controlled dictation, AUTO-FILL NEVER AUTO-SEND, checkpoint exact bytes, settled sidebar check, sectioned browser test
+- [x] 9. Voice event order (White receipts 28a1716c7c3f4ede, a86951428bf14ad3): `recovering` state, current-instance health, deterministic voice probe
+- [x] 10. White independent acceptance of the previous candidate (receipt d8d0f2ac72cd48f3; then 60/60 unit after the receipts doc fix)
+- [x] 11. Owner X physical review: design approved; defects reported (2026-12-01)
+- [x] 12. Rollback checkpoint before corrections (`[private rollback snapshot retained]`, 289 files, 0 verify errors)
+- [x] 13. Diagnose the microphone layout defect on unchanged code (`.test_tmp/diag-dictation.txt`); root cause: `.info` class collision
+- [x] 14. Reusable ShanX components (`web/shanx/`) and Ask Y adapter (`web/voice.js`); recognition behaviour moved unchanged
+- [x] 15. Header Y orb, compact player, speaker pause/resume, voice settings, no speech truncation, no maxlength, connectivity, branding
+- [x] 16. Addendum 15: Classic/Kiroween themes and optional cues
+- [x] 17a. White acceptance of the owner-corrections candidate (receipt 22d09d6641a74f0f: 71/71 unit, 15/15 HTTP, 71/71 voice, 130/131 browser). Found: a refresh-timing check (I13) and an implicit default-voice defect (I12, probe 4dbb635e02ab4c89)
+- [x] 17b. Rollback checkpoint before the fix (`[private rollback snapshot retained]`, 348 files, 0 verify errors; pre-fix `voices.js` confirmed inside)
+- [x] 17c. Fix I12 in the reusable `voices.js`/`playback.js` contract, and synchronise the refresh regression (I13)
+- [x] 17d. White acceptance of vfix4 (receipt 2fa6925da4264125, exit 0, 80 files reverified) and Owner X's 38-minute physical review of that snapshot (Dec 1 EST)
+- [x] 17e. Rollback checkpoint before the physical-acceptance corrections (`[private rollback snapshot retained]`, 393 files, 0 verify errors); source verified identical to the reviewed snapshot first
+- [x] 17f. Physical-acceptance corrections K1–K14 (requirements section K) with browser, probe and unit regressions
+- [ ] 17. White independent acceptance of this candidate (headless receipts), plus visible-interface tests via DIRECT with screen and audio recording where supported, kept separate from headless receipts
+- [ ] 18. Owner X: physical microphone, audio playback and natural-voice listening acceptance on real devices
+- [ ] 19. Owner X decision on a seekable natural-voice engine (`docs/AUDIO_AND_VOICE_OPTIONS.md`)
+- [ ] 20. Phase 2 (only after acceptance): KW reasoning, terminology, HemiSync, WQE, Infinity Sync, Commander, interchangeable AI models

@@ -1,0 +1,26 @@
+/* ShanX themes: presentation only. Classic is the absence of overrides (the approved look).
+   html[data-theme="kiroween"]: optional Kiroween / Frankenstein overlay. Original artwork only
+   (inline SVG ghost and CSS stitches made for this project); no remote assets. */
+
+/* ---------------- Kiroween / Frankenstein ---------------- */
+html[data-theme="kiroween"]{--sx-blue:#59d6ff;--sx-green:#7dff9a;--gold:#c9e86b;--asky-gold:#c9e86b;--line:rgba(125,255,154,.16)}
+html[data-theme="kiroween"] body{background:radial-gradient(ellipse 60% 50% at 80% 0%,rgba(89,214,255,.08),transparent),#05090b}
+html[data-theme="kiroween"] .app{background:transparent}
+/* stitched accents on panels and cards */
+html[data-theme="kiroween"] .card,html[data-theme="kiroween"] .info-section,html[data-theme="kiroween"] .composer{
+  border-style:dashed;border-color:rgba(125,255,154,.35);box-shadow:inset 0 0 0 1px rgba(5,9,11,.8)}
+html[data-theme="kiroween"] .mode.active{box-shadow:inset 3px 0 0 var(--sx-blue);background:linear-gradient(105deg,#12303a,#10201f)}
+html[data-theme="kiroween"] .brand-copy em,html[data-theme="kiroween"] .mobile-brand span{color:var(--sx-blue)!important}
+/* subtle ghost in the welcome area (original SVG, 6% opacity, purely decorative) */
+html[data-theme="kiroween"] .welcome{position:relative}
+html[data-theme="kiroween"] .welcome::before{content:"";position:absolute;right:4%;top:6%;width:120px;height:140px;opacity:.07;pointer-events:none;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 4C26 4 12 22 12 48v62l10-9 10 9 9-9 9 9 9-9 9 9 10-9 10 9V48C88 22 74 4 50 4z' fill='%23dfffea'/%3E%3Ccircle cx='38' cy='46' r='6' fill='%23051a12'/%3E%3Ccircle cx='62' cy='46' r='6' fill='%23051a12'/%3E%3C/svg%3E")}
+html[data-theme="kiroween"] .hero-core{border-color:var(--sx-blue);box-shadow:0 6px 60px rgba(89,214,255,.25),inset 0 0 22px rgba(125,255,154,.14)}
+html[data-theme="kiroween"] .ring-two{border-color:rgba(89,214,255,.3)}
+html[data-theme="kiroween"] .sx-orb{border-color:rgba(89,214,255,.55)}
+html[data-theme="kiroween"] .theme-only-kiroween{display:revert}
+.theme-only-kiroween{display:none}
+/* "Resurrection": shown only when a checkpoint restore actually succeeded and was verified */
+html[data-theme="kiroween"] .app.resurrected .chat-content,html[data-theme="kiroween"] .app.resurrected .view-inner{animation:sx-rise 1.4s ease-out 1}
+@keyframes sx-rise{0%{filter:brightness(.6) saturate(.3);transform:translateY(6px)}60%{filter:brightness(1.25) drop-shadow(0 0 12px rgba(125,255,154,.45))}100%{filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){html[data-theme="kiroween"] .app.resurrected .chat-content,html[data-theme="kiroween"] .app.resurrected .view-inner{animation:none}}

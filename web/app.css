@@ -1,0 +1,224 @@
+/* Ask Y integrated layout. Loaded after the established Ask Y stylesheets (asky-base.css,
+   presentation-v04.css, attachments-v06.css, x13-composer-continuity-v07.css) and only extends them:
+   ShanX green / black / gold, 46px composer controls, same radii and spacing. */
+:root{--muted:#a3b8af;--gold:#e5c16d;--gold-soft:rgba(229,193,109,.16);--left-w:268px;--right-w:340px;--danger:#f2a48e}
+body{overflow:hidden}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--gold);color:#071011;padding:10px 14px;border-radius:10px;font-weight:800}
+.skip-link:focus{left:12px}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #f4d486!important;outline-offset:2px}
+.rail-label,.status-title,.eyebrow,.rail-footer{color:#8fb0a3}
+.status-panel p,.mode-text small,.brain-status,.privacy-strip{color:var(--muted)}
+
+/* ---- three-column frame ---- */
+.app{display:grid;grid-template-columns:var(--left-w) minmax(0,1fr) var(--right-w);height:100dvh;min-height:0;transition:grid-template-columns .2s ease}
+.app[data-right="closed"]{--right-w:0px}
+.app[data-left="closed"]{--left-w:76px}
+.rail{min-height:0;height:100dvh;overflow-y:auto;padding:22px 14px 18px}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 30px}
+.rail-head .brand{padding:0}
+.rail-toggle{flex:0 0 auto;font-size:18px}
+.mode{min-height:48px;width:100%}
+.mode.active{box-shadow:inset 3px 0 0 var(--gold)}
+.rail-settings{display:flex;align-items:center;gap:10px;min-height:44px}
+.app[data-left="closed"] .rail{padding:22px 10px}
+.app[data-left="closed"] .brand-copy,.app[data-left="closed"] .mode-text,.app[data-left="closed"] .status-panel p,
+.app[data-left="closed"] .status-title,.app[data-left="closed"] .rail-footer,.app[data-left="closed"] .rail-settings-text,
+.app[data-left="closed"] #status-text{display:none}
+.app[data-left="closed"] .rail-head{flex-direction:column;padding-bottom:20px}
+.app[data-left="closed"] .mode{justify-content:center;padding:12px 0}
+.app[data-left="closed"] .status-panel{padding:12px;display:grid;place-items:center}
+.app[data-left="closed"] .rail-settings{justify-content:center}
+.workspace{height:100dvh}
+.topbar{gap:12px;height:76px}
+.top-left h1{font-size:20px}
+.menu-button{display:none}
+.icon-button{width:44px;height:44px;position:relative}
+.badge-dot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* ---- right information panel ---- */
+.info{min-height:0;height:100dvh;overflow-y:auto;background:#0b1515;border-left:1px solid var(--line);padding:18px 16px 120px;display:flex;flex-direction:column;gap:12px}
+.app[data-right="closed"] .info{display:none}
+.info-head{display:flex;align-items:center;justify-content:space-between}
+.info-head h2{margin:0;font-size:16px;letter-spacing:-.02em}
+.info-section{background:#111f1c;border:1px solid var(--line);border-radius:15px;padding:0 14px}
+.info-section>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;font-weight:750;font-size:13px}
+.info-section>summary::-webkit-details-marker{display:none}
+.info-section>summary::after{content:"▾";color:var(--gold);transition:transform .15s}
+.info-section:not([open])>summary::after{transform:rotate(-90deg)}
+.info-section>summary>span:first-child{flex:1}
+.info-section[open]{padding-bottom:14px}
+.info-hint{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.count{min-width:24px;padding:2px 8px;border-radius:999px;background:#1d3e29;color:#bffbd0;font-size:11px;text-align:center}
+.count.warn{background:var(--gold-soft);color:var(--gold)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.link-btn{color:#bfe6cc;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;min-height:40px}
+.cap-list{list-style:none;margin:0;padding:0 0 4px;display:grid;gap:8px}
+.cap-list li{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;font-size:12px}
+.cap-list small{grid-column:2;color:var(--muted);line-height:1.45}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;border:1px solid rgba(136,216,163,.28);background:rgba(55,117,77,.18);color:#9de8b4;white-space:nowrap}
+.chip.gold{border-color:rgba(229,193,109,.4);background:var(--gold-soft);color:var(--gold)}
+.chip.gray{border-color:#4b5d57;background:#18221f;color:#b5c2bd}
+.chip.warn{border-color:#9a5f4b;background:#40261f;color:#ffd9bb}
+.advanced-out,.raw-json{font:11px/1.5 ui-monospace,Consolas,monospace;color:#b9d3c4;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}
+details.sub{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+details.sub>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:12px;color:#c8ebcd}
+.req-log{margin:0;padding-left:18px;font:11px/1.6 ui-monospace,Consolas,monospace;color:#a9c6b6}
+
+/* ---- compact cards and expandable lists ---- */
+.mini-list,.view-list{display:grid;gap:8px}
+.card{border:1px solid rgba(141,240,172,.16);background:linear-gradient(148deg,#142923,#0e201d);border-radius:14px;overflow-wrap:anywhere}
+.card>summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;gap:6px;min-height:48px}
+.card>summary::-webkit-details-marker{display:none}
+.card .card-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card .card-title{font-size:13px;font-weight:720;color:#eefcf2;line-height:1.45}
+.card .card-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.card .card-body{padding:0 14px 14px;display:grid;gap:8px;font-size:12px;color:#d5e6dc}
+.card[open]>summary{border-bottom:1px solid var(--line)}
+.card .card-body .card-body-gap{padding-top:10px}
+.kv{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:4px 10px;font-size:12px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.mono{font:11px/1.5 ui-monospace,Consolas,monospace;color:#a9c6b6;overflow-wrap:anywhere}
+.decided{opacity:.75}
+.empty{padding:18px;border:1px dashed #35513c;border-radius:14px;color:var(--muted);font-size:13px;text-align:center}
+.primary-btn{border:0;border-radius:10px;background:#a4ecc0;color:#0c2016;font-weight:800;padding:12px 16px;min-height:46px}
+.primary-btn:hover{background:#c2fbd6}
+.secondary-btn,.danger-btn{min-height:44px}
+.secondary-btn:hover{border-color:var(--gold)}
+.start-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.start-note{font-size:12px;color:var(--muted);text-align:center;margin:4px 0 0}
+.prompts button{min-height:48px;cursor:pointer}
+.prompts button:hover{border-color:var(--gold)}
+
+/* ---- views in the central workspace ---- */
+.view{flex:1;min-height:0;overflow-y:auto}
+.view-inner{max-width:850px;margin:0 auto;padding:22px clamp(16px,3vw,42px) 24px;display:grid;gap:12px}
+.view-intro{margin:0;font-size:14px;color:#c4d6cd;line-height:1.6}
+.view-tools{display:flex;gap:8px;flex-wrap:wrap}
+.view-tools input,.memory-form input,.history-form input{flex:1;min-width:0;min-height:46px;background:#13211e;color:var(--ink);border:1px solid #35513c;border-radius:12px;padding:10px 12px;font:inherit}
+.memory-form,.history-form{display:flex;gap:8px;flex-wrap:wrap}
+.view-section-title{font-size:11px;font-weight:800;letter-spacing:.14em;color:#8fb0a3;margin:10px 0 0}
+.check{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);min-height:44px}
+.check input{width:18px;height:18px;accent-color:#8df0ac}
+
+/* ---- conversation additions ---- */
+.message-row.user .bubble{white-space:pre-wrap}
+.voice-note{font-size:11px;color:var(--muted);margin-top:4px;text-align:right}
+.asky-answer-point{flex-wrap:wrap}
+.asky-point-text .asky-point-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.asky-point-text details{margin-top:6px}
+.asky-point-text details>summary{cursor:pointer;font-size:11px;color:#b6d5bf;min-height:32px;display:flex;align-items:center}
+.answer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.retry-row{display:flex;justify-content:center;margin:12px 0}
+.voice-review{font-size:12px;color:#d6e9dd;background:var(--gold-soft);border:1px solid rgba(229,193,109,.35);border-radius:10px;padding:8px 10px;line-height:1.5}
+.voice-review button{margin-left:6px;min-height:32px}
+.asky-file-status{color:#e9d9a9!important}
+.asky-file-actions{display:flex;flex-wrap:wrap;gap:6px}
+.asky-file-import{display:inline-flex;align-self:flex-start;padding:8px 12px;border:1px solid #8bbf9d;border-radius:8px;background:#254a35;color:#fff;min-height:40px;font-size:12px;font-weight:750}
+.asky-file-glyph{font:800 14px/1 ui-monospace,monospace;color:var(--gold);padding:16px}
+.x13-composer-actions .composer-right .send-btn{height:46px;line-height:1}
+.char-count{font-size:11px;color:var(--muted);text-align:right;padding:0 6px}
+.char-count.over{color:var(--danger);font-weight:800}
+.msg-state{font-size:11px;color:var(--muted);text-align:right;margin-top:4px}
+.msg-state.ok{color:#9de8b4}.msg-state.warn{color:var(--gold)}
+.user-wrap{max-width:100%;display:flex;flex-direction:column;align-items:flex-end}
+.voice-note>summary{cursor:pointer;min-height:28px}
+.term-fix{display:inline-flex;align-items:center;gap:2px;margin:2px 6px 0 0;padding:0 6px;border-radius:8px;background:rgba(0,0,0,.25)}
+.ckpt-plan{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#0d1917;font-size:12px}
+.btn-row.center{justify-content:center}
+/* Notice types use their own class names. Root cause of the oversized listening display (owner
+   physical test, diagnosis .test_tmp/diag-dictation.txt): the type class "info" collided with the
+   details panel's .info (height:100dvh), so the listening notice grew to the full window height. */
+.notice.notice-info{background:#193328;border-color:#406e4e;color:#d9f3e2}
+.notice.notice-ok{background:#173726;border-color:#58a170;color:#d6ffe3}
+.notice{max-height:4.6em;overflow-y:auto;overflow-wrap:anywhere}
+
+/* ---- bounded composer: the conversation always keeps its space ---- */
+.composer-wrap{max-height:min(52dvh,520px);display:flex;flex-direction:column;min-height:0}
+.composer-wrap .composer{min-height:0;overflow:hidden}
+.composer textarea{max-height:min(28dvh,240px);overflow-y:auto;min-height:56px}
+/* Owner correction 1: the composer spans the central area by default (was capped at 810px with wide
+   side padding). Same shape, radius, controls and expanded-transcript behaviour; gold focus outline kept. */
+.composer-wrap{padding-left:clamp(12px,2vw,28px);padding-right:clamp(12px,2vw,28px)}
+/* width:100% is the actual fix: in the flex-column .composer-wrap, "margin:0 auto" alone shrinks the
+   composer to its content (measured 245px of a 758px workspace at 1366px). */
+.composer-wrap .composer{width:100%;max-width:min(100%,1240px);position:relative}
+.composer textarea{padding-right:40px}
+/* Owner correction 2: small X that empties the message box (and its saved draft). */
+.draft-clear{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:8px;
+  border:1px solid rgba(178,225,194,.18);background:#1a2d27;color:#c8dccf;font-size:13px;line-height:1;cursor:pointer}
+.draft-clear:hover{border-color:var(--gold);color:#fff}
+.draft-clear[hidden]{display:none}
+/* Owner correction 9: image thumbnails are never cropped (the established attachments-v06.css uses
+   object-fit:cover for compact previews; overridden here, that file stays verbatim) and open the full
+   image in a viewer. */
+.asky-file-preview.compact img{object-fit:contain}
+.asky-image-open{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;border-radius:8px}
+.asky-image-viewer{max-width:96vw;max-height:94dvh;padding:10px;border:1px solid #4b7960;border-radius:14px;background:#081b13;color:#eaf4f0}
+.asky-image-viewer::backdrop{background:rgba(0,0,0,.78)}
+.asky-viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
+.asky-viewer-name{font-size:13px;overflow-wrap:anywhere}
+.asky-viewer-close{flex:0 0 40px;width:40px;height:40px;border-radius:10px;border:1px solid #779783;background:#2b4631;color:#fff;font-size:16px;cursor:pointer}
+.asky-viewer-img{display:block;margin:0 auto;max-width:calc(96vw - 22px);max-height:calc(94dvh - 80px);width:auto;height:auto;object-fit:contain}
+.voice-review{max-height:5.2em;overflow-y:auto}
+.asky-attachment-tray{max-height:min(22dvh,200px)!important}
+.x13-composer-actions .sx-voice-status{flex:1 1 auto;margin:0 4px;justify-content:flex-start}
+.brand-strip{max-width:810px;margin:4px auto 0;text-align:center;font-size:10px;letter-spacing:.02em;color:#8fb0a3}
+.orb-slot{display:inline-flex;align-items:center}
+.player-slot{flex:1 1 auto;min-width:0;display:flex;justify-content:center;padding:0 10px}
+.player-slot .sx-player{max-width:560px;width:100%}
+.player-slot:has(.sx-player:not([hidden]))~.top-actions .brain-status{display:none}
+.conn-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:11px;color:var(--muted)}
+.conn-list li{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start}
+.conn-list li span:last-child{overflow-wrap:anywhere}
+.app[data-left="closed"] .conn-list{display:none}
+.field{display:grid;gap:4px;margin:8px 0;font-size:12px;color:#c8dccf}
+.field select,.field input[type=range]{width:100%;min-height:40px;background:#13211e;color:var(--ink);border:1px solid #56725d;border-radius:9px;font:inherit;accent-color:var(--gold)}
+.field-note{font-size:11px;color:var(--gold);min-height:1em;margin:0}
+.voice-settings{align-items:flex-start}
+.voice-settings-main{flex:1;min-width:0}
+
+/* ---- settings additions ---- */
+.segmented{display:inline-flex;border:1px solid #56725d;border-radius:10px;overflow:hidden;flex-shrink:0}
+.segmented button{border:0;background:#13211e;color:#c8dccf;padding:10px 12px;min-height:44px;font-size:12px}
+.segmented button[aria-checked="true"]{background:#2b5a3d;color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+.switch{width:56px;height:32px;border-radius:999px;border:1px solid #56725d;background:#13211e;position:relative;flex-shrink:0}
+.switch span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#8aa097;transition:left .15s}
+.switch[aria-checked="true"]{background:#2b5a3d}
+.switch[aria-checked="true"] span{left:27px;background:var(--gold)}
+
+/* The Y orb lives in the brand position (rail on wide screens, header on phones); styles in shanx/shanx.css. */
+.backdrop{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6)}
+
+/* ---- tablet: details panel becomes a drawer ---- */
+@media (max-width:1180px){
+  .app,.app[data-right="open"],.app[data-right="closed"]{--right-w:0px;grid-template-columns:var(--left-w) minmax(0,1fr)}
+  .info{position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(380px,92vw);transform:translateX(105%);visibility:hidden;transition:transform .2s ease,visibility .2s;display:flex!important;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+  .app[data-right="open"] .info{transform:none;visibility:visible}
+}
+/* ---- phone: navigation becomes a drawer too; conversation keeps the full width ---- */
+@media (max-width:680px){
+  .app{display:grid;grid-template-columns:minmax(0,1fr)!important;--orb:56px}
+  .rail{display:flex;position:fixed;z-index:50;top:0;left:0;bottom:0;width:min(300px,86vw);transform:translateX(-105%);visibility:hidden;transition:transform .2s ease,visibility .2s;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  .app[data-left="open"] .rail{transform:none;visibility:visible}
+  .app[data-left] .brand-copy,.app[data-left] .mode-text,.app[data-left] .status-panel p,.app[data-left] .status-title,.app[data-left] .rail-footer,.app[data-left] .rail-settings-text,.app[data-left] #status-text{display:revert}
+  .app[data-left] .mode{justify-content:flex-start;padding:12px 13px}
+  .rail-toggle{display:none}
+  .menu-button{display:grid}
+  .topbar{height:64px;padding:8px 12px}
+  .mobile-brand{display:flex}
+  .brain-status{display:none}
+  .mobile-brand .sx-orb{--sx-orb-size:40px}
+  .player-slot{padding:0 4px}
+  .topbar{gap:6px}
+  .topbar:has(.sx-player:not([hidden])) .mobile-brand b,.topbar:has(.sx-player:not([hidden])) #new-chat{display:none}
+  .player-slot .sx-pl-time{font-size:11px}
+  .composer-wrap{max-height:min(50dvh,440px)}
+  .composer textarea{max-height:min(24dvh,180px)}
+  .brand-strip{font-size:9px}
+  .view-inner{padding:14px 14px 20px}
+  .kv{grid-template-columns:1fr}
+  .setting-row{flex-wrap:wrap}
+}
+@media (min-width:1181px){.backdrop{display:none}}
+.app[data-left="closed"] .rail-head .brand{justify-content:center}

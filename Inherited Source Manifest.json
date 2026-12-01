@@ -1,0 +1,27 @@
+﻿[
+    {
+        "name":  "living_stack.py",
+        "SHA256":  "406CE87B123D284AAE480F9535CB6B95A52BA5B3DEB57E4E56B15062DCBBC799",
+        "lineage":  "Existing KW private pilot, source-only reuse; Kiro classifier generated 2026-11-13; disclose inherited work; preserve source"
+    },
+    {
+        "name":  "cold_cases.py",
+        "SHA256":  "81412BABD3838043AD3B19D8137B884942C5C9825E4505124068D4A0B71A9910",
+        "lineage":  "Existing KW private pilot, source-only reuse; Kiro classifier generated 2026-11-13; disclose inherited work; preserve source"
+    },
+    {
+        "name":  "provenance_gate.py",
+        "SHA256":  "EFCEA66A3AF6B7194C1AB656A177D9439A78605A53C40D76B5B7E97E9034EA5F",
+        "lineage":  "Existing KW private pilot, source-only reuse; Kiro classifier generated 2026-11-13; disclose inherited work; preserve source"
+    },
+    {
+        "name":  "kiro_task_intent.py",
+        "SHA256":  "FCE8DA973DFFE0B1BFD00E8C24AB0479BDF157C61D638B957F16AF949683E5A9",
+        "lineage":  "Existing KW private pilot, source-only reuse; Kiro classifier generated 2026-11-13; disclose inherited work; preserve source"
+    },
+    {
+        "name":  "kw_owner_intent_corrections.py",
+        "SHA256":  "57F9C8EDD7F835424F2D4672CD3069A5288CCFAA4BB0D738DE3DC48AB2C38D27",
+        "lineage":  "Existing KW private pilot, source-only reuse; Kiro classifier generated 2026-11-13; disclose inherited work; preserve source"
+    }
+]

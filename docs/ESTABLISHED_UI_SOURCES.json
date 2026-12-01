@@ -1,0 +1,56 @@
+{
+ "source_folder": "Y13UG ASKY_PWA_v0.8/public (owner's established Ask Y interface)",
+ "verbatim": [
+  {
+   "source": "styles.css",
+   "dest": "web/asky-base.css",
+   "sha256": "2BCD9E6A528F0AB149E902C6485BDE50C5E6CFE290E957EAC0105FB10B1B3839",
+   "copy_matches": true
+  },
+  {
+   "source": "x13-composer-continuity-v07.css",
+   "dest": "web/x13-composer-continuity-v07.css",
+   "sha256": "8E033F90F918A92D6BF3F499CD6D4064325A5E1B73E0292ECC57AEF300030CCA",
+   "copy_matches": true
+  },
+  {
+   "source": "attachments-v06.css",
+   "dest": "web/attachments-v06.css",
+   "sha256": "CCD2A20059BB54C38DEC399524A08F4154E511EFBF068BEFC4AD6C8B1FC042CF",
+   "copy_matches": true
+  },
+  {
+   "source": "presentation-v04.css",
+   "dest": "web/presentation-v04.css",
+   "sha256": "619448EDBE6BA3367831774EEF8445F4EFB5B39DEF964D5516BBCD3E9A154A3D",
+   "copy_matches": true
+  }
+ ],
+ "adapted": [
+  {
+   "source": "app.js",
+   "source_sha256": "5C215B25C553DFCD9BDBAE90F9DECBA3D5B2DC77871EC27E61D4D914A0A95E02",
+   "adapted_into": "web/app.js"
+  },
+  {
+   "source": "voice-v05.js",
+   "source_sha256": "D432E33208B30B05E285B78E0C03307E4538ED1D26E3679B7090CA32EEFED684",
+   "adapted_into": "web/voice.js"
+  },
+  {
+   "source": "attachments-v06.js",
+   "source_sha256": "70333AE58CD538CFDA484FD65F9C861C38D8DB2C89AB5C55FA68EFF565FC572E",
+   "adapted_into": "web/attachments.js"
+  },
+  {
+   "source": "index.html",
+   "source_sha256": "8C1E3C10D32BAAA7E72995A93BB59A7A0483AA3A4A2067A901917A2EEB7E7475",
+   "adapted_into": "web/index.html"
+  },
+  {
+   "source": "presentation-v04.js",
+   "source_sha256": "E0C79ED3AC69037B8E02009D504F93307FBCB662811AFDFB3CDE7C47E3C3604D",
+   "adapted_into": "web/app.js (answer card renderer)"
+  }
+ ]
+}

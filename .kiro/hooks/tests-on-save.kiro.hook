@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Run ASKY tests after code edits",
+  "description": "Asks the agent to run the unit tests after application code changes.",
+  "version": "1",
+  "when": {"type": "fileEdited", "patterns": ["asky/*.py", "web/*"]},
+  "then": {"type": "askAgent", "prompt": "Run `python -m unittest discover -s tests` and fix any failure before continuing."}
+}
