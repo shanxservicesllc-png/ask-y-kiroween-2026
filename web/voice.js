@@ -14,11 +14,8 @@
 (function (root) {
   const X = root.ShanX;
   const bus = X.voiceBus;
-  // Owner X (Phase 2): Ask Y offers Google voices only. Other voices (for example Microsoft voices on
-  // Windows) are not listed and are never used as a fallback. Windows settings are not touched.
-  // Most desktop Google voices are online (localService false): they are used only when chosen.
-  const GOOGLE = (v) => /^google\b/i.test(String(v?.name || ""));
-  const voices = X.createVoices({ storageKey: "asky-kw-voice-v1", allow: GOOGLE });
+  // Owner X, Dec 3: offer every browser voice; online voices require explicit selection.
+  const voices = X.createVoices({ storageKey: "asky-kw-voice-v1" });
   const playback = X.createPlayback({ bus, voices });
   const recognition = X.createRecognition({ bus, beforeStart: () => playback.stop() });   // never listen over our own voice
 
@@ -41,7 +38,7 @@
     toggle: (item) => playback.toggle(item),
     stop: () => playback.stop(),
     pauseResume: () => { const s = playback.snapshot(); if (s.status === "playing") playback.pause(); else if (s.status === "paused") playback.resume(); },
-    playback, voices, voiceFamily: "Google",
+    playback, voices, voiceFamily: "all",
     get available() { return playback.available; },
     // recognition
     listen: (opts) => recognition.listen(opts), normalize,

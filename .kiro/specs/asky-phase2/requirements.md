@@ -31,7 +31,7 @@ Provider-neutral reasoning integration with explicit disconnected and failure be
 - P10. THE SYSTEM SHALL NOT let model output create, confirm or dispatch a proposal; confirmation remains an owner action. Commander stays disabled. (`TestAuthority`)
 - P11. WHERE the reasoning gateway is queried by HTTP, THE SYSTEM SHALL report status only (`GET /api/reasoning`); there SHALL be no endpoint that sends history to a provider. (`TestServer`)
 - P12. THE SYSTEM SHALL keep all Phase 1 checks passing and the five inherited files byte-identical. (full suite, `TestLineage`)
-- P13. (Owner X, Phase 2) THE SYSTEM SHALL list and speak with Google voices only. A non-Google voice (for example a Microsoft voice on Windows) SHALL NOT be listed or used, not even as a fallback; WHERE the browser offers no Google voice, THE SYSTEM SHALL speak nothing and say why (`none_allowed`). Windows settings SHALL NOT be changed. An online Google voice SHALL be used only when the user chooses it. (`tools/voice_probe.cjs` G1–G4, simulated; real playback: task 11.3, pending)
+- P13. (Owner X, Dec 3 correction) THE SYSTEM SHALL offer every browser-reported voice, including Microsoft and Android voices. Automatic playback SHALL select only a local voice; online voices SHALL require explicit selection and disclosure. Windows settings SHALL NOT be changed. (voice probe G1-G6, simulated; physical mobile playback pending)
 
 ## Blockers (not solvable inside this slice)
 

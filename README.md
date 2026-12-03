@@ -6,7 +6,7 @@ The Frankenstein part: five engines from an earlier private pilot (indexer, evid
 
 **Ask Y · A ShanX Experience · By ShanX Services LLC · Built with Kiro.** "Built with Kiro" credits Kiro's development and integration work. Kiro is not the runtime AI model, and it isn't the sole author of the inherited engines or the established Ask Y interface.
 
-**Status: Phase 2 competition update.** Phase 1 remains the accepted baseline. This update adds provider-neutral reasoning status, improved Google-only voice selection and playback, and history-grounded answer refinements. The model is disconnected by default; private X13 integrations are disabled. Automated checks: 115 unit, 15 HTTP, 93 mocked voice and 166 browser checks in the original Phase 2 run; owner exercised real dictation, playback and checkpoint resume.
+**Status: Phase 2 competition update.** Phase 1 remains the accepted baseline. This update adds provider-neutral reasoning status, all browser voices with explicit online selection and playback, and history-grounded answer refinements. The model is disconnected by default; private X13 integrations are disabled. Automated checks: 115 unit, 15 HTTP, 93 mocked voice and 166 browser checks in the original Phase 2 run; owner exercised real dictation, playback and checkpoint resume.
 
 ## Run it
 

@@ -336,22 +336,25 @@ function speechWorld(voiceList = [LOCAL]) {
   check("N10: White probe 4dbb635e02ab4c89 scenario: no implicit browser-default speech", h.synth.spoken.length === 0);
 }
 
-// ------------------------------------------------------------------ Google voices only (Owner X, Phase 2)
+// ------------------------------------------------------------------ All browser voices (Owner X, Dec 3 mobile compatibility correction)
 {
   const MS_LOCAL = { name: "Microsoft Zira - English (United States)", lang: "en-US", localService: true, default: true };
-  const MS_NATURAL = { name: "Microsoft Aria Online (Natural) - English (United States)", lang: "en-US", localService: false };
+  const MS_ONLINE = { name: "Microsoft Aria Online (Natural)", lang: "en-US", localService: false };
   const G_ONLINE = { name: "Google US English", lang: "en-US", localService: false };
-  const a = speechWorld([MS_LOCAL, MS_NATURAL, G_ONLINE]);
-  check("G1: only Google voices are listed; Microsoft voices are not", a.V.voiceFamily === "Google" && a.V.voices.list().length === 1 && a.V.voices.list()[0].name === "Google US English");
+  const ANDROID = { name: "English (United States)", lang: "en-US", localService: true };
+  const a = speechWorld([MS_LOCAL, MS_ONLINE, G_ONLINE, ANDROID]);
+  check("G1: all four browser voices are listed", a.V.voices.list().length === 4 && a.V.voiceFamily === "all");
   a.V.toggle({ id: "g1", text: "Hello." });
-  check("G2: a local Microsoft default is never used as a fallback; online Google is not used unchosen", a.synth.spoken.length === 0 && a.V.voices.current() === null && a.V.voices.resolve().reason === "online_only");
-  a.V.voices.setPrefs({ voice: MS_LOCAL.name }); a.V.setState("idle"); a.V.toggle({ id: "g2", text: "Hello." });
-  check("G3: a saved Microsoft voice is reported unavailable and not spoken with", a.synth.spoken.length === 0 && a.V.voices.unavailable() === MS_LOCAL.name);
-  a.V.voices.setPrefs({ voice: G_ONLINE.name }); a.V.setState("idle"); a.V.toggle({ id: "g3", text: "Hello." });
-  check("G3: an explicitly chosen Google voice is used", a.synth.spoken.length === 1 && a.last().voice.name === "Google US English");
-  const b = speechWorld([MS_LOCAL, MS_NATURAL]);
-  b.V.toggle({ id: "g4", text: "Hello." });
-  check("G4: no Google voice offered: reason none_allowed, nothing spoken, plain message", b.synth.spoken.length === 0 && b.V.voices.resolve().reason === "none_allowed" && b.V.state === "error" && /allowed/.test(b.V.detail));
+  check("G2: automatic choice is local even with online voices available", a.synth.spoken.length === 1 && a.last().voice.localService === true);
+  const b = speechWorld([MS_LOCAL, MS_ONLINE, G_ONLINE]);
+  b.V.voices.setPrefs({voice: MS_LOCAL.name}); b.V.toggle({id:"g2",text:"Hello."});
+  check("G3: explicit Microsoft voice plays", b.last().voice.name === MS_LOCAL.name);
+  const c = speechWorld([G_ONLINE, MS_ONLINE]); c.V.toggle({id:"g3",text:"Hello."});
+  check("G4: online only needs explicit choice", c.synth.spoken.length === 0 && c.V.voices.resolve().reason === "online_only");
+  c.V.voices.setPrefs({voice:G_ONLINE.name}); c.V.toggle({id:"g4",text:"Hello."});
+  check("G5: explicit online Google voice plays", c.last().voice.name === G_ONLINE.name);
+  const d = speechWorld([ANDROID]); d.V.toggle({id:"g5",text:"Hello."});
+  check("G6: Android locale-named local voice plays", d.last().voice.name === ANDROID.name);
 }
 
 // ------------------------------------------------------------------ pauses and seeking (owner corrections 4 and 7)

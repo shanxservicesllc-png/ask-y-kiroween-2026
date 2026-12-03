@@ -55,7 +55,7 @@ The voice status chip (`.sx-voice-status`) may be a `<button>`; Ask Y wires it t
 
 ## Voice selection and preferences: `voices.js`
 `ShanX.createVoices({ storageKey, allow? })` lists only voices the browser reports, with name, locale, local or online, and "natural" (Natural, Neural, Premium or Enhanced in the name).
-- Optional `allow(voice) → boolean` limits the list, the automatic choice and the saved choice to the voices it accepts. A rejected voice is never used, not even as a fallback. Ask Y passes a filter for names starting with "Google" (Owner X, Phase 2), so Microsoft and other voices are not offered. Most desktop Google voices are online, so they speak only after the user chooses one.
+- Optional `allow(voice) → boolean` limits the list, the automatic choice and the saved choice to the voices it accepts. A rejected voice is never used, not even as a fallback. Ask Y now offers all browser voices (Owner X, Dec 3). Online voices still require explicit selection; local voices may be selected automatically.
 - A voice is local only if the browser says `localService === true`. Online voices send the text to their service. They are labelled and never chosen automatically.
 - `resolve()` returns `{ voice, explicit, online }` or `{ voice: null, reason: "loading" | "online_only" | "none" | "none_allowed" }`. `none_allowed` means the browser offers voices but `allow` accepts none of them. **The playback component never speaks without a resolved voice.** An utterance with no voice would let the browser pick its default, which may be online (White probe 4dbb635e02ab4c89).
 - A saved voice that disappears is reported by `unavailable()`, and the automatic local choice is used instead.

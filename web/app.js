@@ -284,7 +284,7 @@
     const r = window.ASKYVoice?.voices.resolve();
     if (!r?.voice) return "No usable voice: " + (r?.reason === "online_only" ? "only online voices are offered, and Ask Y won't use one unless you choose it in Settings."
       : r?.reason === "loading" ? "the browser hasn't loaded its voices yet."
-      : r?.reason === "none_allowed" ? "this browser offers no Google voices, and Ask Y uses Google voices only." : "no local voice on this device.") + " Replies are shown as text. This is speech only; it is not an AI model.";
+      : r?.reason === "none_allowed" ? "the browser offers no usable voice." : "no local voice on this device.") + " Replies are shown as text. This is speech only; it is not an AI model.";
     return "Browser voice: " + r.voice.name + (r.online ? " (online, chosen by you: reply text is sent to that service)" : " (on this device)") + ". This is speech only; it is not an AI model.";
   }
   // Four separate answers to "what is connected?" (section 11). Plain words; details live in Advanced.
@@ -757,7 +757,7 @@
   function renderVoices() {
     const sel = $("#voice-select"), list = VO.list(), p = VO.prefs(), cur = VO.current();
     sel.replaceChildren();
-    const auto = el("option", "", "Automatic (a Google voice on this device; never an online one)"); auto.value = ""; sel.append(auto);
+    const auto = el("option", "", "Automatic (a voice on this device; never an online one)"); auto.value = ""; sel.append(auto);
     for (const v of list) {
       const o = el("option", "", v.name + " · " + v.lang + (v.natural ? " · natural" : "") + (v.local ? "" : " · online"));
       o.value = v.name; sel.append(o);
@@ -767,7 +767,7 @@
     const NOVOICE = { loading: "No voices are ready on this device yet, so replies won't be spoken. This list updates by itself when the browser finishes loading them.",
                       online_only: "This browser only offers online voices. Ask Y won't use one unless you choose it here, because it sends the reply text to that service.",
                       none: "No local voice is available, so replies are shown as text only.",
-                      none_allowed: "This browser offers no Google voices. Ask Y lists Google voices only and won't use another voice instead, so replies are shown as text only." };
+                      none_allowed: "This browser offers no usable voices, so replies are shown as text only." };
     $("#voice-note").textContent = (gone ? "“" + gone + "” isn't available on this device any more. " : "") +
       (!r.voice ? NOVOICE[r.reason] : r.online ? "“" + r.voice.name + "” is an online voice you chose: the text of each reply is sent to that service to be spoken."
                 : gone ? "Using “" + r.voice.name + "” on this device instead." : "");
