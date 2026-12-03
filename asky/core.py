@@ -139,6 +139,22 @@ class Workspace(ContinuityMixin):
         return {"query": query, "count": len(out), "hits": out,
                 "note": "Hits are quotes from an imported export, not verified facts."}
 
+    def flagged_messages(self, limit: int = 50) -> list[dict]:
+        """Read-only: imported messages containing instruction-like text. Redacted excerpts only."""
+        with closing(self._conn()) as c:
+            rows = c.execute("SELECT source_sha, source_member, conversation_id, title, node_id, role, "
+                             "timestamp, content FROM messages ORDER BY conversation_id, node_id").fetchall()
+        out = []
+        for r in rows:
+            if len(out) >= limit:
+                break
+            if INJECTION.search(r["content"]):
+                out.append({"source_ref": f'{r["source_sha"]}/{r["source_member"]}/{r["node_id"]}',
+                            "conversation_id": r["conversation_id"], "title": r["title"], "role": r["role"],
+                            "timestamp_iso": iso(r["timestamp"]),
+                            "excerpt": A.living_stack.redacted_excerpt(r["content"])})
+        return out
+
     def _raw(self, sha: str, node_id: str) -> str:
         with closing(self._conn()) as c:
             r = c.execute("SELECT content FROM messages WHERE source_sha=? AND node_id=? LIMIT 1",

@@ -12,16 +12,22 @@
  * which could be an online service. An online voice is used only when the user explicitly picks it.
  * A saved voice that is no longer available is reported (unavailable) and the automatic choice is used.
  *
- * API: ShanX.createVoices({ storageKey }) → {
+ * API: ShanX.createVoices({ storageKey, allow? }) → {
  *   list() → [{ name, lang, local, natural, isDefault }], current() → SpeechSynthesisVoice|null,
- *   resolve() → { voice, explicit, online } | { voice: null, reason: "loading"|"online_only"|"none" },
+ *   resolve() → { voice, explicit, online } | { voice: null, reason: "loading"|"online_only"|"none"|"none_allowed" },
  *   prefs() → { voice, rate, pitch }, setPrefs(partial), unavailable() → saved name or "",
  *   onChange(fn) → unsubscribe }
  */
 (function (root) {
   const ShanX = root.ShanX = root.ShanX || {};
   const NATURAL = /natural|neural|premium|enhanced/i;
-  ShanX.createVoices = function ({ storageKey = "shanx-voice-prefs-v1" } = {}) {
+  /*
+   * Optional `allow(voice) → boolean` limits every list, automatic choice and saved choice to the
+   * voices it accepts (an app can offer one voice family only). A rejected voice is never used,
+   * not even as a fallback; when the browser offers voices but none are allowed, resolve() reports
+   * reason "none_allowed". Without `allow`, behaviour is unchanged.
+   */
+  ShanX.createVoices = function ({ storageKey = "shanx-voice-prefs-v1", allow = null } = {}) {
     const synth = root.speechSynthesis;
     const listeners = new Set();
     const read = () => { try { return JSON.parse(root.localStorage?.getItem(storageKey) || "{}") || {}; } catch { return {}; } };
@@ -36,7 +42,9 @@
       listeners.forEach(fn => { try { fn(); } catch {} });
       return prefs();
     }
-    const raw = () => { try { return synth?.getVoices?.() || []; } catch { return []; } };
+    const every = () => { try { return synth?.getVoices?.() || []; } catch { return []; } };
+    const ok = v => { if (typeof allow !== "function") return true; try { return !!allow(v); } catch { return false; } };
+    const raw = () => every().filter(ok);
     function list() {
       return raw().map(v => ({ name: v.name, lang: v.lang, local: isLocal(v), natural: NATURAL.test(v.name), isDefault: !!v.default }));
     }
@@ -56,7 +64,7 @@
     }
     /**
      * The voice to speak with, or why there is none. Never returns "use the browser default":
-     * { voice, explicit, online } or { voice: null, reason: "loading" | "online_only" | "none" }.
+     * { voice, explicit, online } or { voice: null, reason: "loading" | "online_only" | "none" | "none_allowed" }.
      */
     function resolve() {
       const vs = raw(), want = prefs().voice;
@@ -64,11 +72,12 @@
       if (chosen) return { voice: chosen, explicit: true, online: !isLocal(chosen) };
       const a = auto();
       if (a) return { voice: a, explicit: false, online: false };
+      if (!vs.length && every().length) return { voice: null, reason: "none_allowed" };
       return { voice: null, reason: !vs.length ? "loading" : vs.some(v => v.localService !== true) ? "online_only" : "none" };
     }
     function unavailable() {
       const want = prefs().voice, vs = raw();
-      return want && vs.length && !vs.some(v => v.name === want) ? want : "";
+      return want && every().length && !vs.some(v => v.name === want) ? want : "";
     }
     try { synth?.addEventListener?.("voiceschanged", () => listeners.forEach(fn => { try { fn(); } catch {} })); } catch {}
     return { list, current, resolve, prefs, setPrefs, unavailable, onChange: (fn) => { listeners.add(fn); return () => listeners.delete(fn); } };

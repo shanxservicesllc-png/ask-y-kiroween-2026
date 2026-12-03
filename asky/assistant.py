@@ -11,6 +11,7 @@ import re
 from datetime import datetime, timezone
 
 from . import adapters as A
+from . import reasoning as R
 from .core import AskyError, Workspace
 
 LIMITS = {"brief": 3, "standard": 5, "detailed": 12}
@@ -281,6 +282,74 @@ def respond(ws: Workspace, text: str, as_of=None, detail: str = "standard") -> d
     return _answer("search", f'{len(hits)} message{"s" if len(hits) != 1 else ""} mention "{used}"',
                    pre + "These are quotes from your history, not checked facts.", items[:limit],
                    note=_more(len(items), limit))
+
+
+# ------------------------------------------------------------------ Phase 2: references and reasoning
+_ORDINALS = {"first": 0, "1st": 0, "second": 1, "2nd": 1, "third": 2, "3rd": 2, "fourth": 3, "4th": 3,
+             "fifth": 4, "5th": 4, "sixth": 5, "6th": 5, "seventh": 6, "7th": 6, "eighth": 7, "8th": 7,
+             "ninth": 8, "9th": 8, "tenth": 9, "10th": 9, "last": -1}
+ORDINAL_RX = re.compile(r"\b(" + "|".join(_ORDINALS) + r")\s+(?:one|item|result|task|request|suggestion|"
+                        r"decision|message|thing)\b", _I)
+NUMBER_RX = re.compile(r"\b(?:number|no\.|#)\s*(\d{1,2})\b", _I)
+PRONOUN_RX = re.compile(r"\b(?:that|this) one\b|\b(?:about|is|was|with|do|does|did|explain) (?:that|it|this)"
+                        r"\s*[?.!]*\s*$|^\s*(?:that|it|this)\s*[?.!]*\s*$", _I)
+
+
+def resolve_reference(text: str, prior: dict | None) -> dict:
+    """Deterministic, local reference resolution against the previous answer. Never calls a model.
+
+    Returns state RESOLVED (with the item), UNKNOWN (a reference that cannot be resolved) or
+    NO_REFERENCE (the message does not refer back to a previous item)."""
+    text = text if isinstance(text, str) else ""
+    m, n = ORDINAL_RX.search(text), NUMBER_RX.search(text)
+    if m:
+        index = _ORDINALS[m.group(1).lower()]
+    elif n:
+        index = int(n.group(1)) - 1
+    elif PRONOUN_RX.search(text):
+        index = None
+    else:
+        return {"state": "NO_REFERENCE", "item": None, "index": None, "reason": "No reference to a previous item."}
+    items = (prior or {}).get("items") or []
+    if not items:
+        return {"state": "UNKNOWN", "item": None, "index": None,
+                "reason": "There is no previous answer with items to refer to."}
+    if index is None:
+        if len(items) != 1:
+            return {"state": "UNKNOWN", "item": None, "index": None,
+                    "reason": f"The previous answer had {len(items)} items, so \"that\" could mean any of them."}
+        index = 0
+    if not -len(items) <= index < len(items):
+        return {"state": "UNKNOWN", "item": None, "index": None,
+                "reason": f"The previous answer had only {len(items)} item{'s' if len(items) != 1 else ''}."}
+    return {"state": "RESOLVED", "item": items[index], "index": index % len(items), "reason": None}
+
+
+def respond_reasoned(ws: Workspace, text: str, gateway=None, as_of=None, detail: str = "standard",
+                     prior: dict | None = None) -> dict:
+    """Phase 1 answer (or a resolved reference) plus a separate, labelled reasoning result.
+
+    The local evidence answer is always computed. Model output, if any, sits only under
+    `reasoning`; nothing in it is executed, confirmed or dispatched."""
+    gateway = gateway or R.ReasoningGateway()
+    ref = resolve_reference(text, prior)
+    if ref["state"] == "RESOLVED":
+        answer = _answer("reference", "The item you mentioned",
+                         "This is quoted from your history as shown in my last answer. It has not been checked.",
+                         [ref["item"]])
+    elif ref["state"] == "UNKNOWN":
+        answer = _answer("reference", "I'm not sure which one you mean",
+                         ref["reason"] + " Which one do you mean? You can say \"the first one\" or \"the second one\".",
+                         tone="unknown")
+    else:
+        answer = respond(ws, text, as_of, detail)
+    if gateway.status()["state"] == "READY":
+        packet = R.build_evidence_packet(ws, as_of)
+    else:  # no provider will be called, so no history is gathered for it
+        packet = {"historical_recovered": [], "next_actions": [], "unknown": []}
+    answer["reasoning"] = gateway.reason(text, packet)
+    answer["executed"] = False
+    return answer
 
 
 def _task_item(t):

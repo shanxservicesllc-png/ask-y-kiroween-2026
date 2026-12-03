@@ -56,8 +56,8 @@ const DOUBLES = `(() => {
   class FakeUtterance { constructor(t) { this.text = t; } }
   // Behaves like a real engine: onstart shortly after speak(), onend after a while unless paused
   // or cancelled. F.partMs sets how long each part "plays".
-  F.partMs = 400; F.utter = []; F.voices = [{ name: "Test Local Natural", lang: "en-US", localService: true, default: true },
-    { name: "Test Plain", lang: "en-US", localService: true }, { name: "Test Online", lang: "en-US", localService: false }];
+  F.partMs = 400; F.utter = []; F.voices = [{ name: "Google Test Local Natural", lang: "en-US", localService: true, default: true },
+    { name: "Google Test Plain", lang: "en-US", localService: true }, { name: "Google Test Online", lang: "en-US", localService: false }];
   const synth = { speaking: false, paused: false, cur: null, vl: [],
     getVoices: () => F.voices, addEventListener(t, f) { if (t === "voiceschanged") this.vl.push(f); },
     cancel() { const u = this.cur; this.cur = null; this.speaking = false; this.paused = false; if (u) { u.cancelled = true; u.onerror && u.onerror({ error: "canceled" }); } },

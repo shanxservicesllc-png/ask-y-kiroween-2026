@@ -6,7 +6,7 @@ The Frankenstein part: five engines from an earlier private pilot (indexer, evid
 
 **Ask Y · A ShanX Experience · By ShanX Services LLC · Built with Kiro.** "Built with Kiro" credits Kiro's development and integration work. Kiro is not the runtime AI model, and it isn't the sole author of the inherited engines or the established Ask Y interface.
 
-**Status: Phase 1 (interface and operational reliability).** Owner X approved the design after physical review; the corrections from that review and the theme addendum are implemented and passed White's independent 343-check regression and Owner X's review of playback and interface corrections. Phase 2 (KW reasoning, HemiSync, WQE, Infinity Sync, Commander, AI models) has not started.
+**Status: Phase 2 competition update.** Phase 1 remains the accepted baseline. This update adds provider-neutral reasoning status, improved Google-only voice selection and playback, and history-grounded answer refinements. The model is disconnected by default; private X13 integrations are disabled. Automated checks: 115 unit, 15 HTTP, 93 mocked voice and 166 browser checks in the original Phase 2 run; owner exercised real dictation, playback and checkpoint resume.
 
 ## Run it
 
@@ -16,7 +16,7 @@ Python 3.11 or newer. No packages, no accounts, no paid services.
 python -m asky --data data serve --port 8765 --as-of 2026-11-25
 ```
 
-Open http://127.0.0.1:8765/ and press **Load sample history** (made-up data). Pick another port if 8765 is taken. `--as-of` pins "today" so the stale-claim example is repeatable.
+Open http://127.0.0.1:8765/ and press **Load sample history** (made-up data). If the port is occupied, check whether an existing ASKY instance can be reused; stop temporary test instances after use. `--as-of` pins "today" so the stale-claim example is repeatable.
 
 ## Using it
 

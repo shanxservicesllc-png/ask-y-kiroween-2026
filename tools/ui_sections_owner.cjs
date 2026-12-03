@@ -171,31 +171,31 @@ module.exports = function owner(t) {
     ["owner: voice selection, preview, saved choice, unavailable voice", 5, async () => {
       await reset();
       await ev("document.querySelector('#settings-button').click()");
-      check("lists the browser's voices with locale; online voice labelled", (await ev("document.querySelectorAll('#voice-select option').length")) === 4 && await ev("[...document.querySelectorAll('#voice-select option')].some(o => o.textContent.includes('Test Online') && o.textContent.includes('online'))"));
-      await ev("{ const s = document.querySelector('#voice-select'); s.value = 'Test Plain'; s.dispatchEvent(new Event('change')) }");
-      check("choice is saved", (await ev("JSON.parse(localStorage.getItem('asky-kw-voice-v1')).voice")) === "Test Plain");
+      check("lists the browser's voices with locale; online voice labelled", (await ev("document.querySelectorAll('#voice-select option').length")) === 4 && await ev("[...document.querySelectorAll('#voice-select option')].some(o => o.textContent.includes('Google Test Online') && o.textContent.includes('online'))"));
+      await ev("{ const s = document.querySelector('#voice-select'); s.value = 'Google Test Plain'; s.dispatchEvent(new Event('change')) }");
+      check("choice is saved", (await ev("JSON.parse(localStorage.getItem('asky-kw-voice-v1')).voice")) === "Google Test Plain");
       await ev("document.querySelector('#listen-preview').click()");
       await until(() => ev("__fake.utter.length && __fake.utter[__fake.utter.length - 1].text.startsWith('Hello')"), 3000, "preview");
-      check("preview speaks with the chosen voice", (await ev("__fake.utter[__fake.utter.length - 1].voice")) === "Test Plain");
+      check("preview speaks with the chosen voice", (await ev("__fake.utter[__fake.utter.length - 1].voice")) === "Google Test Plain");
       await ev("{ ASKYVoice.stop(); const r = document.querySelector('#voice-rate'); r.value = '1.3'; r.dispatchEvent(new Event('input')) }");
       await ev("document.querySelector('#listen-preview').click()");
       await until(() => ev("__fake.utter[__fake.utter.length - 1].rate === 1.3"), 3000, "rate preview");
       check("speaking speed preference is applied", (await ev("JSON.parse(localStorage.getItem('asky-kw-voice-v1')).rate")) === 1.3);
       await ev("ASKYVoice.stop(); ASKYVoice.voices.setPrefs({ voice: 'Gone Voice' })");
-      check("a saved voice that is no longer available is reported; default used", (await ev("document.querySelector('#voice-note').textContent")).includes("isn't available") && (await ev("ASKYVoice.voices.current().name")) === "Test Local Natural");
+      check("a saved voice that is no longer available is reported; default used", (await ev("document.querySelector('#voice-note').textContent")).includes("isn't available") && (await ev("ASKYVoice.voices.current().name")) === "Google Test Local Natural");
       await ev("ASKYVoice.voices.setPrefs({ voice: '', rate: 1, pitch: 1 }); document.querySelector('#settings-dialog').close()");
     }],
 
     ["owner: no implicit online voice (White probe 4dbb635e02ab4c89)", 5, async () => {
       await reset();
       const setVoices = (list) => ev(`(() => { __fake.voices = ${JSON.stringify(list)}; speechSynthesis.vl.forEach(f => f()); })()`);
-      const LOCALS = [{ name: "Test Local Natural", lang: "en-US", localService: true, default: true }, { name: "Test Plain", lang: "en-US", localService: true }, { name: "Test Online", lang: "en-US", localService: false }];
+      const LOCALS = [{ name: "Google Test Local Natural", lang: "en-US", localService: true, default: true }, { name: "Google Test Plain", lang: "en-US", localService: true }, { name: "Google Test Online", lang: "en-US", localService: false }];
       if ((await ev("document.querySelectorAll('.speak-btn').length")) < 1) {
         await typeInto("What's unfinished?"); await ev("document.querySelector('#send').click()");
         await until(() => ev("document.querySelectorAll('.speak-btn').length >= 1"), 10000, "an answer");
       }
       const btn = "[...document.querySelectorAll('.speak-btn')].pop()";
-      await setVoices([{ name: "Online default", lang: "en-US", localService: false, default: true }]);
+      await setVoices([{ name: "Google Online default", lang: "en-US", localService: false, default: true }]);
       const u0 = await ev("__fake.utter.length");
       await ev(btn + ".click()"); await wait(300);
       check("online-only voices: Listen speaks nothing, explains why, no player", (await ev("__fake.utter.length")) === u0 && (await ev("document.querySelector('#notice').textContent")).includes("online voices") &&
@@ -208,11 +208,11 @@ module.exports = function owner(t) {
       await setVoices(LOCALS);
       await ev("ASKYVoice.setState('idle'); " + btn + ".click()");
       await until(() => ev("__fake.utter.length > " + u0), 3000, "spoken after voices loaded");
-      check("voices arrive later (voiceschanged): the list refreshes and a local voice is used", (await ev("__fake.utter[__fake.utter.length - 1].voice")) === "Test Local Natural" && (await ev("document.querySelectorAll('#voice-select option').length")) === 4);
-      await ev("ASKYVoice.stop(); { const s = document.querySelector('#voice-select'); s.value = 'Test Online'; s.dispatchEvent(new Event('change')); }");
+      check("voices arrive later (voiceschanged): the list refreshes and a local voice is used", (await ev("__fake.utter[__fake.utter.length - 1].voice")) === "Google Test Local Natural" && (await ev("document.querySelectorAll('#voice-select option').length")) === 4);
+      await ev("ASKYVoice.stop(); { const s = document.querySelector('#voice-select'); s.value = 'Google Test Online'; s.dispatchEvent(new Event('change')); }");
       await ev("document.querySelector('#listen-preview').click()");
       await until(() => ev("__fake.utter[__fake.utter.length - 1].text.startsWith('Hello')"), 3000, "online preview");
-      check("explicitly chosen online voice is used and disclosed", (await ev("__fake.utter[__fake.utter.length - 1].voice")) === "Test Online" && (await ev("document.querySelector('#voice-note').textContent")).includes("online voice you chose"));
+      check("explicitly chosen online voice is used and disclosed", (await ev("__fake.utter[__fake.utter.length - 1].voice")) === "Google Test Online" && (await ev("document.querySelector('#voice-note').textContent")).includes("online voice you chose"));
       await ev("ASKYVoice.stop(); ASKYVoice.voices.setPrefs({ voice: '' }); document.querySelector('#settings-dialog').close(); ASKYVoice.setState('idle')");
     }],
 

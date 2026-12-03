@@ -65,6 +65,7 @@
     loading: "No voice is ready on this device yet, so this reply wasn't spoken. Voices sometimes take a moment to load; try again shortly. The written reply is unchanged.",
     online_only: "This browser only offers online voices, which send the text to an outside service, so Ask Y didn't speak this reply. To use one anyway, choose it in Settings → Spoken voice. The written reply is unchanged.",
     none: "No local voice is available on this device, so this reply wasn't spoken. The written reply is unchanged.",
+    none_allowed: "None of the voices this browser offers are allowed here, so this reply wasn't spoken and no other voice was used instead. The written reply is unchanged.",
   };
   ShanX.createPlayback = function ({ bus = ShanX.voiceBus, voices = null } = {}) {
     const synth = root.speechSynthesis;

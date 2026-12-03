@@ -1,0 +1,2 @@
+# Preserve byte-identical inherited engines for lineage verification.
+inherited/** -text

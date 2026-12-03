@@ -185,8 +185,11 @@ module.exports = function sections(t) {
       check("browser refresh: conversation restored from Ask Y (exact ordered server text)", rr.same && rr.server >= 3, JSON.stringify(rr));
       await ev(`localStorage.setItem('asky-kw-outbox-v2', JSON.stringify({client_id:'recover-${Date.now()}', text:'Sent before closing', meta:{}, state:'sending'}))`);
       await open();
-      check("session recovery: unconfirmed message offered back, not lost", await ev("document.querySelector('#question').value === 'Draft that survives a refresh' && document.querySelector('#notice').textContent.includes(\"didn't reach\")"));
+      // Was sampled right after open(), which returns once /api/status answers. The outbox check runs
+      // later in startup (refresh → loadChat → recoverOutbox); until then the notice still reads
+      // "Your unsent message was restored." Wait for startup to finish, then assert the same thing.
       await restored();
+      check("session recovery: unconfirmed message offered back, not lost", await ev("document.documentElement.dataset.askyStartup === 'done' && document.querySelector('#question').value === 'Draft that survives a refresh' && document.querySelector('#notice').textContent.includes(\"didn't reach\")"));
       const textsBefore = await domUserTexts();
       await t.restartServer();
       await open();

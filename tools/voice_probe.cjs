@@ -142,7 +142,7 @@ function begin() {
 }
 
 // ------------------------------------------------------------------ playback (speech)
-const LOCAL = { name: "Probe Local", lang: "en-US", localService: true, default: true };
+const LOCAL = { name: "Google Probe Local", lang: "en-US", localService: true, default: true };
 function speechWorld(voiceList = [LOCAL]) {
   const made = [];
   const vl = [];
@@ -267,17 +267,17 @@ function speechWorld(voiceList = [LOCAL]) {
 }
 // ------------------------------------------------------------------ voices
 {
-  const list = [{ name: "Online Aria (Natural)", lang: "en-US", localService: false }, { name: "Plain Zira", lang: "en-US", localService: true },
-                { name: "Local Jenny Natural", lang: "en-US", localService: true }, { name: "Hortense", lang: "fr-FR", localService: true }];
+  const list = [{ name: "Google Online Aria (Natural)", lang: "en-US", localService: false }, { name: "Google Plain Zira", lang: "en-US", localService: true },
+                { name: "Google Local Jenny Natural", lang: "en-US", localService: true }, { name: "Google Hortense", lang: "fr-FR", localService: true }];
   const w = speechWorld(list); const VO = w.V.voices;
   check("V1: lists every browser voice with locale, local/online and natural flags", VO.list().length === 4 && VO.list()[0].local === false && VO.list()[2].natural);
-  check("V1: default prefers a local natural voice in the page language; never an online one", VO.current().name === "Local Jenny Natural");
-  VO.setPrefs({ voice: "Plain Zira", rate: 1.25, pitch: 0.9 });
-  check("V2: saved choice is used and persisted", VO.current().name === "Plain Zira" && VO.prefs().rate === 1.25 && VO.prefs().pitch === 0.9);
+  check("V1: default prefers a local natural voice in the page language; never an online one", VO.current().name === "Google Local Jenny Natural");
+  VO.setPrefs({ voice: "Google Plain Zira", rate: 1.25, pitch: 0.9 });
+  check("V2: saved choice is used and persisted", VO.current().name === "Google Plain Zira" && VO.prefs().rate === 1.25 && VO.prefs().pitch === 0.9);
   w.V.toggle({ id: "v", text: "Hello." });
-  check("V2: utterance uses the chosen voice, speed and pitch", w.last().voice.name === "Plain Zira" && w.last().rate === 1.25 && w.last().pitch === 0.9);
+  check("V2: utterance uses the chosen voice, speed and pitch", w.last().voice.name === "Google Plain Zira" && w.last().rate === 1.25 && w.last().pitch === 0.9);
   VO.setPrefs({ voice: "Removed Voice" });
-  check("V3: a saved voice that disappeared is reported and the default is used", VO.unavailable() === "Removed Voice" && VO.current().name === "Local Jenny Natural");
+  check("V3: a saved voice that disappeared is reported and the default is used", VO.unavailable() === "Removed Voice" && VO.current().name === "Google Local Jenny Natural");
   VO.setPrefs({ rate: 99, pitch: -4 });
   check("V3: out-of-range preferences are clamped", VO.prefs().rate === 2 && VO.prefs().pitch === 0.5);
 }
@@ -287,11 +287,11 @@ function speechWorld(voiceList = [LOCAL]) {
 {
   const everyUtteranceHasVoice = (w) => w.synth.spoken.every(u => u.voice && typeof u.voice.name === "string");
   // N1 explicit local voice
-  const a = speechWorld([LOCAL, { name: "Probe Online", lang: "en-US", localService: false, default: false }]);
+  const a = speechWorld([LOCAL, { name: "Google Probe Online", lang: "en-US", localService: false, default: false }]);
   a.V.toggle({ id: "n1", text: "Local one. Local two." }); a.last().onstart(); a.last().onend(); a.last().onstart(); a.last().onend();
-  check("N1: automatic voice is the local one, on every part", a.synth.spoken.length === 2 && a.synth.spoken.every(u => u.voice.name === "Probe Local") && a.P.snapshot().status === "idle");
+  check("N1: automatic voice is the local one, on every part", a.synth.spoken.length === 2 && a.synth.spoken.every(u => u.voice.name === "Google Probe Local") && a.P.snapshot().status === "idle");
   // N2 online-only inventory (White's case)
-  const b = speechWorld([{ name: "Online default", lang: "en-US", localService: false, default: true }]);
+  const b = speechWorld([{ name: "Google Online default", lang: "en-US", localService: false, default: true }]);
   const okB = b.V.toggle({ id: "n2", text: "Synthetic voice privacy probe." });
   check("N2: online-only list: no automatic voice, speak() never called", b.V.voices.current() === null && b.synth.spoken.length === 0 && okB === false);
   check("N2: plain explanation shown; no player, no 'speaking'", b.V.state === "error" && /online voices/.test(b.V.detail) && b.P.snapshot().itemId === null);
@@ -302,25 +302,25 @@ function speechWorld(voiceList = [LOCAL]) {
   check("N3: empty list (still loading): nothing spoken, 'not ready yet' message", c.synth.spoken.length === 0 && /yet/.test(c.V.detail) && c.V.voices.resolve().reason === "loading");
   c.synth.list = [LOCAL]; c.synth.fireVoicesChanged();
   c.V.setState("idle"); c.V.toggle({ id: "n3b", text: "Hello again." });
-  check("N3: after voiceschanged the list refreshes and the local voice is used", changes >= 1 && c.synth.spoken.length === 1 && c.last().voice.name === "Probe Local");
+  check("N3: after voiceschanged the list refreshes and the local voice is used", changes >= 1 && c.synth.spoken.length === 1 && c.last().voice.name === "Google Probe Local");
   // N4 a voice reported without localService:true is not treated as local
-  const d = speechWorld([{ name: "Unknown origin", lang: "en-US", default: true }]);
+  const d = speechWorld([{ name: "Google Unknown origin", lang: "en-US", default: true }]);
   d.V.toggle({ id: "n4", text: "Hello." });
   check("N4: voice with unknown locality is not used automatically", d.synth.spoken.length === 0 && d.V.voices.list()[0].local === false);
   // N5 disappearing voice: saved local voice removed → another local; then all local voices removed → silence
-  const e = speechWorld([LOCAL, { name: "Saved Local", lang: "en-US", localService: true }, { name: "Probe Online", lang: "en-US", localService: false }]);
-  e.V.voices.setPrefs({ voice: "Saved Local" });
+  const e = speechWorld([LOCAL, { name: "Google Saved Local", lang: "en-US", localService: true }, { name: "Google Probe Online", lang: "en-US", localService: false }]);
+  e.V.voices.setPrefs({ voice: "Google Saved Local" });
   e.V.toggle({ id: "n5", text: "One." }); const used1 = e.last().voice.name; e.last().onstart(); e.last().onend();
-  e.synth.list = e.synth.list.filter(v => v.name !== "Saved Local"); e.synth.fireVoicesChanged();
+  e.synth.list = e.synth.list.filter(v => v.name !== "Google Saved Local"); e.synth.fireVoicesChanged();
   e.V.toggle({ id: "n5b", text: "Two." }); const used2 = e.last().voice.name; e.last().onstart(); e.last().onend();
   e.synth.list = e.synth.list.filter(v => v.localService === false); e.synth.fireVoicesChanged();
   const before = e.synth.spoken.length; e.V.toggle({ id: "n5c", text: "Three." });
-  check("N5: saved voice used; when it disappears another LOCAL voice is used; never the online one", used1 === "Saved Local" && used2 === "Probe Local" && e.synth.spoken.length === before && e.V.voices.unavailable() === "Saved Local");
+  check("N5: saved voice used; when it disappears another LOCAL voice is used; never the online one", used1 === "Google Saved Local" && used2 === "Google Probe Local" && e.synth.spoken.length === before && e.V.voices.unavailable() === "Google Saved Local");
   // N6 explicit online choice is respected and disclosed
-  const f = speechWorld([LOCAL, { name: "Probe Online", lang: "en-US", localService: false }]);
-  f.V.voices.setPrefs({ voice: "Probe Online" });
+  const f = speechWorld([LOCAL, { name: "Google Probe Online", lang: "en-US", localService: false }]);
+  f.V.voices.setPrefs({ voice: "Google Probe Online" });
   f.V.toggle({ id: "n6", text: "Chosen online." }); f.last().onstart();
-  check("N6: explicitly chosen online voice is used and marked online", f.last().voice.name === "Probe Online" && f.P.snapshot().voice.online === true && f.P.snapshot().voice.explicit === true);
+  check("N6: explicitly chosen online voice is used and marked online", f.last().voice.name === "Google Probe Online" && f.P.snapshot().voice.online === true && f.P.snapshot().voice.explicit === true);
   // N7 voice disappears in the middle of a reply → remaining parts are not handed to the default voice
   const g = speechWorld([LOCAL]);
   g.V.toggle({ id: "n7", text: "Part one. Part two. Part three." }); const first = g.last(); first.onstart();
@@ -331,9 +331,27 @@ function speechWorld(voiceList = [LOCAL]) {
   check("N8: stale callbacks from the ended session change nothing", g.synth.spoken.length === 1 && g.P.snapshot().itemId === null);
   check("N9: across all these cases, every utterance carried an explicit voice", [a, c, e, f, g].every(everyUtteranceHasVoice));
   // N10 White's exact scenario, reproduced
-  const h = speechWorld([{ name: "Online default", lang: "en-US", localService: false, default: true }]);
+  const h = speechWorld([{ name: "Google Online default", lang: "en-US", localService: false, default: true }]);
   h.P.play({ id: "test-only", text: "Synthetic voice privacy probe." });
   check("N10: White probe 4dbb635e02ab4c89 scenario: no implicit browser-default speech", h.synth.spoken.length === 0);
+}
+
+// ------------------------------------------------------------------ Google voices only (Owner X, Phase 2)
+{
+  const MS_LOCAL = { name: "Microsoft Zira - English (United States)", lang: "en-US", localService: true, default: true };
+  const MS_NATURAL = { name: "Microsoft Aria Online (Natural) - English (United States)", lang: "en-US", localService: false };
+  const G_ONLINE = { name: "Google US English", lang: "en-US", localService: false };
+  const a = speechWorld([MS_LOCAL, MS_NATURAL, G_ONLINE]);
+  check("G1: only Google voices are listed; Microsoft voices are not", a.V.voiceFamily === "Google" && a.V.voices.list().length === 1 && a.V.voices.list()[0].name === "Google US English");
+  a.V.toggle({ id: "g1", text: "Hello." });
+  check("G2: a local Microsoft default is never used as a fallback; online Google is not used unchosen", a.synth.spoken.length === 0 && a.V.voices.current() === null && a.V.voices.resolve().reason === "online_only");
+  a.V.voices.setPrefs({ voice: MS_LOCAL.name }); a.V.setState("idle"); a.V.toggle({ id: "g2", text: "Hello." });
+  check("G3: a saved Microsoft voice is reported unavailable and not spoken with", a.synth.spoken.length === 0 && a.V.voices.unavailable() === MS_LOCAL.name);
+  a.V.voices.setPrefs({ voice: G_ONLINE.name }); a.V.setState("idle"); a.V.toggle({ id: "g3", text: "Hello." });
+  check("G3: an explicitly chosen Google voice is used", a.synth.spoken.length === 1 && a.last().voice.name === "Google US English");
+  const b = speechWorld([MS_LOCAL, MS_NATURAL]);
+  b.V.toggle({ id: "g4", text: "Hello." });
+  check("G4: no Google voice offered: reason none_allowed, nothing spoken, plain message", b.synth.spoken.length === 0 && b.V.voices.resolve().reason === "none_allowed" && b.V.state === "error" && /allowed/.test(b.V.detail));
 }
 
 // ------------------------------------------------------------------ pauses and seeking (owner corrections 4 and 7)

@@ -8,8 +8,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from . import adapters as A
-from . import assistant
+from . import assistant, x13_ports
 from .commander import DisabledCommander
+from .reasoning import ReasoningGateway
 import sqlite3
 
 from .continuity import ARCHIVE_CAPACITY_CHARS, CLIENT_ID, Busy, Conflict, request_hash, validate_meta
@@ -103,6 +104,8 @@ def make_handler(ws: Workspace, as_of: str | None):
                     record = q.get("record", ["0"])[0] == "1"
                     return self._send(200, ws.checkpoint(record=record), extra={
                         "Content-Disposition": 'attachment; filename="asky-checkpoint.json"'})
+                if u.path == "/api/reasoning":  # status only; no endpoint sends history to a provider
+                    return self._send(200, {**ReasoningGateway().status(), "ports": x13_ports.PortSet().status()})
                 if u.path == "/api/commander":
                     return self._send(200, DisabledCommander().describe())
                 if u.path == "/api/status":
